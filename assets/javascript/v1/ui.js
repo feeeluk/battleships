@@ -43,7 +43,7 @@
     // create variables for each input element
     export const shipPlacementData = {
         carrier:{
-            name: document.getElementById("setup_shipName_carrier_name"),
+            name: document.getElementById("setup_carrier_name"),
             x: document.getElementById("setup_carrier_x"),
             y: document.getElementById("setup_carrier_y"),
             orientation: document.getElementById("setup_carrier_orientation"),
@@ -54,7 +54,7 @@
         },
 
         battleship:{
-            name: document.getElementById("setup_shipName_battleship_name"),
+            name: document.getElementById("setup_battleship_name"),
             x: document.getElementById("setup_battleship_x"),
             y: document.getElementById("setup_battleship_y"),
             orientation: document.getElementById("setup_battleship_orientation"),
@@ -65,7 +65,7 @@
         },
 
         destroyer:{
-            name: document.getElementById("setup_shipName_destroyer_name"),
+            name: document.getElementById("setup_destroyer_name"),
             x: document.getElementById("setup_destroyer_x"),
             y: document.getElementById("setup_destroyer_y"),
             orientation: document.getElementById("setup_destroyer_orientation"),
@@ -76,7 +76,7 @@
         },
 
         cruiser:{
-            name: document.getElementById("setup_shipName_cruiser_name"),
+            name: document.getElementById("setup_cruiser_name"),
             x: document.getElementById("setup_cruiser_x"),
             y: document.getElementById("setup_cruiser_y"),
             orientation: document.getElementById("setup_cruiser_orientation"),
@@ -87,7 +87,7 @@
         },
 
         patrolBoat:{
-            name: document.getElementById("setup_shipName_patrolBoat_name"),
+            name: document.getElementById("setup_patrolBoat_name"),
             x: document.getElementById("setup_patrolBoat_x"),
             y: document.getElementById("setup_patrolBoat_y"),
             orientation: document.getElementById("setup_patrolBoat_orientation"),
