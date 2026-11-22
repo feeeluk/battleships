@@ -1,0 +1,333 @@
+body{
+    background-color: brown;
+}
+
+h1{
+    margin-top: 0;
+    margin-bottom: 0;
+    display: flex;
+}
+
+button{
+    cursor: pointer;
+    border-radius: 5px;
+    border: solid 2px #333;
+    background-color: #CCC;
+    color: #000;
+}
+
+button.disabled{
+    border: solid 2px #ddd;
+    border-radius: 5px;
+}
+
+select{
+    cursor: pointer;
+    border: solid 1px #ddd;
+    border-radius: 2px;
+}
+
+input[type="text"]{
+    margin-top: 0;
+    margin-left: 0;
+    padding: 5px;
+    width: calc(100% - 12px);
+    height: 18px;
+    border: solid 1px #ddd;
+    border-radius: 2px;
+    user-select: none;
+    pointer-events: none;
+}
+
+.layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    visibility: hidden;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+}
+
+.logo{
+    width: 100%;
+    height: 100%;
+}
+
+.disabled{
+    text-decoration: line-through;
+    color: #bbb;
+    background-color: #eee;
+    border: solid 1px #ddd;
+    border-radius: 2px;
+    cursor: default;
+    user-select: none;
+    pointer-events: none;
+}
+.width50Percent{
+    margin: 5px 0 10px 0;
+    min-width: 50%;
+}
+
+.logoMargin{
+    margin-top: 20px;
+}
+
+.alignVerticalTop{
+    display: flex;
+    flex-direction: row;
+    align-items: start;
+}
+
+.alignVerticalMiddle{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+.alignHorizontalLeft{
+    display: flex;
+    flex-direction: row;
+    justify-content: Left;
+}
+
+.alignHorizontalCentre{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+}
+
+.alignHorizontalSpaceBetween{
+    display: flex;
+    flex-direction: row;
+    justify-content:space-between;
+}
+
+.alignHorizontalRight{
+    display: flex;
+    flex-direction: row;
+    justify-content: right;
+}
+
+.span2{
+    grid-column: span 2;
+}
+
+.span3{
+    grid-column: span 3;
+}
+
+.span4{
+    grid-column: span 4;
+}
+
+.span6{
+    grid-column: span 6;
+}
+
+.marginTop{
+    margin-top: 20px;
+}
+
+.marginBottom{
+    margin-bottom: 20px;
+}
+
+.feedback{
+    visibility: hidden;
+}
+
+.feedbackError{
+    background-color: var(--errorBackground);
+}
+
+.feedbackMiss{
+    background-color: var(--missBackground);
+}
+
+.feedbackHit{
+    background-color: var(--hitBackground);
+}
+
+.feedbackSunk{
+    background-color: var(--sunkBackground);
+}
+
+.water{
+    background-color: var(--gridBackground);
+    /* background-image: url("");
+    background-repeat: no-repeat;
+    background-position: center; */
+}
+
+.miss{
+    background-image: url("/assets/images/actions/miss.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    /* background-size: contain; */
+}
+
+.hit {
+    position: relative; /* establishes a positioning context */
+}
+
+.hit::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    
+    background-image: url("/assets/images/actions/hit.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    /* background-size: contain; */
+}
+
+.horizontal{
+    transform: rotate(90deg);
+}
+
+.ship{
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+}
+
+.carrier_1{
+    background-image: url("/assets/images/fleet/carrier/carrier_1.png ");
+}
+
+.carrier_2{
+    background-image: url("/assets/images/fleet/carrier/carrier_2.png ");;
+}
+
+.carrier_3{
+    background-image: url("/assets/images/fleet/carrier/carrier_3.png ");
+}
+
+.carrier_4{
+    background-image: url("/assets/images/fleet/carrier/carrier_4.png ");
+}
+
+.carrier_5{
+    background-image: url("/assets/images/fleet/carrier/carrier_5.png ");
+}
+
+.battleship_1{
+    background-image: url("/assets/images/fleet/battleship/battleship_1.png ");
+}
+
+.battleship_2{
+    background-image: url("/assets/images/fleet/battleship/battleship_2.png ");
+}
+
+.battleship_3{
+    background-image: url("/assets/images/fleet/battleship/battleship_3.png ");
+}
+
+.battleship_4{
+    background-image: url("/assets/images/fleet/battleship/battleship_4.png ");
+}
+
+.destroyer_1{
+    background-image: url("/assets/images/fleet/destroyer/destroyer_1.png ");
+}
+
+.destroyer_2{
+    background-image: url("/assets/images/fleet/destroyer/destroyer_2.png ");
+}
+
+.destroyer_3{
+    background-image: url("/assets/images/fleet/destroyer/destroyer_3.png ");
+}
+
+.cruiser_1{
+    background-image: url("/assets/images/fleet/cruiser/cruiser_1.png ");
+}
+
+.cruiser_2{
+    background-image: url("/assets/images/fleet/cruiser/cruiser_2.png ");
+}
+
+.cruiser_3{
+    background-image: url("/assets/images/fleet/cruiser/cruiser_3.png ");
+}
+
+.patrolBoat_1{
+    background-image: url("/assets/images/fleet/patrol_boat/patrol_boat_1.png ");
+}
+
+.patrolBoat_2{
+    background-image: url("/assets/images/fleet/patrol_boat/patrol_boat_2.png ");
+}
+
+.carrier_1_sunk{
+    background-image: url("/assets/images/fleet/carrier/carrier_1_sunk.png ");
+}
+
+.carrier_2_sunk{
+    background-image: url("/assets/images/fleet/carrier/carrier_2_sunk.png ");;
+}
+
+.carrier_3_sunk{
+    background-image: url("/assets/images/fleet/carrier/carrier_3_sunk.png ");
+}
+
+.carrier_4_sunk{
+    background-image: url("/assets/images/fleet/carrier/carrier_4_sunk.png ");
+}
+
+.carrier_5_sunk{
+    background-image: url("/assets/images/fleet/carrier/carrier_5_sunk.png ");
+}
+
+.battleship_1_sunk{
+    background-image: url("/assets/images/fleet/battleship/battleship_1_sunk.png ");
+}
+
+.battleship_2_sunk{
+    background-image: url("/assets/images/fleet/battleship/battleship_2_sunk.png ");
+}
+
+.battleship_3_sunk{
+    background-image: url("/assets/images/fleet/battleship/battleship_3_sunk.png ");
+}
+
+.battleship_4_sunk{
+    background-image: url("/assets/images/fleet/battleship/battleship_4_sunk.png ");
+}
+
+.destroyer_1_sunk{
+    background-image: url("/assets/images/fleet/destroyer/destroyer_1_sunk.png ");
+}
+
+.destroyer_2_sunk{
+    background-image: url("/assets/images/fleet/destroyer/destroyer_2_sunk.png ");
+}
+
+.destroyer_3_sunk{
+    background-image: url("/assets/images/fleet/destroyer/destroyer_3_sunk.png ");
+}
+
+.cruiser_1_sunk{
+    background-image: url("/assets/images/fleet/cruiser/cruiser_1_sunk.png ");
+}
+
+.cruiser_2_sunk{
+    background-image: url("/assets/images/fleet/cruiser/cruiser_2_sunk.png ");
+}
+
+.cruiser_3_sunk{
+    background-image: url("/assets/images/fleet/cruiser/cruiser_3_sunk.png ");
+}
+
+.patrolBoat_1_sunk{
+    background-image: url("/assets/images/fleet/patrol_boat/patrol_boat_1_sunk.png ");
+}
+
+.patrolBoat_2_sunk{
+    background-image: url("/assets/images/fleet/patrol_boat/patrol_boat_2_sunk.png ");
+}
+    

@@ -34,69 +34,14 @@
         } else {
             console.error(`Layer with ID "${layerName}" not found!`);
         }
+
+        // Update the gameState object 'layer' value.. gameState.layer = value;
+        
     }
 
 // INITIALISATION
 
 // SETUP
-
-    // create variables for each input element
-    export const shipPlacementData = {
-        carrier:{
-            name: document.getElementById("setup_carrier_name"),
-            x: document.getElementById("setup_carrier_x"),
-            y: document.getElementById("setup_carrier_y"),
-            orientation: document.getElementById("setup_carrier_orientation"),
-            editButton: document.getElementById("setup_carrier_edit"),
-            placeButton: document.getElementById("setup_carrier_place"),
-            length: 5,
-            segments: [],
-        },
-
-        battleship:{
-            name: document.getElementById("setup_battleship_name"),
-            x: document.getElementById("setup_battleship_x"),
-            y: document.getElementById("setup_battleship_y"),
-            orientation: document.getElementById("setup_battleship_orientation"),
-            editButton: document.getElementById("setup_battleship_edit"),
-            placeButton: document.getElementById("setup_battleship_place"),
-            length: 4,
-            segments: [],
-        },
-
-        destroyer:{
-            name: document.getElementById("setup_destroyer_name"),
-            x: document.getElementById("setup_destroyer_x"),
-            y: document.getElementById("setup_destroyer_y"),
-            orientation: document.getElementById("setup_destroyer_orientation"),
-            editButton: document.getElementById("setup_destroyer_edit"),
-            placeButton: document.getElementById("setup_destroyer_place"),
-            length: 3,
-            segments: [],
-        },
-
-        cruiser:{
-            name: document.getElementById("setup_cruiser_name"),
-            x: document.getElementById("setup_cruiser_x"),
-            y: document.getElementById("setup_cruiser_y"),
-            orientation: document.getElementById("setup_cruiser_orientation"),
-            editButton: document.getElementById("setup_cruiser_edit"),
-            placeButton: document.getElementById("setup_cruiser_place"),
-            length: 3,
-            segments: [],
-        },
-
-        patrolBoat:{
-            name: document.getElementById("setup_patrolBoat_name"),
-            x: document.getElementById("setup_patrolBoat_x"),
-            y: document.getElementById("setup_patrolBoat_y"),
-            orientation: document.getElementById("setup_patrolBoat_orientation"),
-            editButton: document.getElementById("setup_patrolBoat_edit"),
-            placeButton: document.getElementById("setup_patrolBoat_place"),
-            length: 2,
-            segments: [],
-        },
-    }
 
     export function enableEditButton(ship) {
         shipPlacementData[ship].editButton.classList.remove("disabled");
@@ -109,6 +54,7 @@
     export function enablePlaceButton(ship) {
 
         disableEditButton(ship);
+        
         const controls = shipPlacementData[ship];
 
         if (

@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+
+    <title>Battleships V1_1</title>
+
+    <link rel="stylesheet" href="/assets/styles/v1_1/general.css?v001">
+    <link rel="stylesheet" href="/assets/styles/v1_1/variables.css?v001">
+    <link rel="stylesheet" href="/assets/styles/v1_1/reset.css?v001">
+    <link rel="stylesheet" href="/assets/styles/v1_1/initialisation.css?v001">
+    <link rel="stylesheet" href="/assets/styles/v1_1/grid.css?v001">
+    <link rel="stylesheet" href="/assets/styles/v1_1/setup.css?v001">
+    <link rel="stylesheet" href="/assets/styles/v1_1/activePlay.css?v001">
+    <link rel="stylesheet" href="/assets/styles/v1_1/gameOver.css?v001">
+
+    <script type="module" src="/assets/javascript/v1_1/main.js"></script>
+    <script type="module" src="/assets/javascript/v1_1/controllers.js"></script>
+    <script type="module" src="/assets/javascript/v1_1/flow.js"></script>
+    <script type="module" src="/assets/javascript/v1_1/logic.js"></script>
+    <script type="module" src="/assets/javascript/v1_1/state.js"></script>
+    <script type="module" src="/assets/javascript/v1_1/ui.js"></script>
+</head>
+
+    <body>  
+
+        <div id="initialisation" class="layer alignHorizontalCentre alignVerticalMiddle">
+
+            <div id="initialisation_container">
+                
+                <div id="initialisation_containerBackground">
+
+                    <img src="/assets/images/logos/logo.png" alt="Battleships logo" class="logo">
+
+                </div>
+
+                <div id="initialisation_containerForeground">
+
+                    <button id="initialisationStartGameButton">Start Game</button>
+
+                </div>
+
+            </div>
+            
+        </div>
+
+        <div id="setup" class="layer">
+            
+            <div id="setup_container">
+
+                <div id="setup_containerHeader" class="setup_containerChild span2 alignHorizontalCentre logoMargin">
+
+                    <img src="/assets/images/logos/logo_text.png" alt="Battleships text logo">
+
+                </div>
+
+                <div id="setup_input" class="setup_containerChild setup_containerLeftSide">
+                    
+                    <div id="setup_inputGridWrapper">
+
+                        <h1 class="marginBottom">Place your Fleet</h1>
+
+                        <div id="setup_inputGrid">
+
+                            <div class="setup_inputHeader">Ship</div>
+                            <div class="setup_inputHeader span2">Coordinate</div>
+                            <div class="setup_inputHeader">Orientation</div>
+                            <div class="setup_inputHeader span2">Action</div>
+
+                            <!-- CARRIER -->
+
+                            <div>
+                                <input type="text" id="setup_carrier_name" class="setup_input carrier" value="Carrier" readonly>
+                            </div>
+
+                            <div>
+                                <select id="setup_carrier_x" class="setup_input carrier">
+                                    <option value="" disabled selected>X Axis</option>
+                                    <option value="0">A</option>
+                                    <option value="1">B</option>
+                                    <option value="2">C</option>
+                                    <option value="3">D</option>
+                                    <option value="4">E</option>
+                                    <option value="5">F</option>
+                                    <option value="6">G</option>
+                                    <option value="7">H</option>
+                                    <option value="8">I</option>
+                                    <option value="9">J</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <select id="setup_carrier_y" class="setup_input carrier">
+                                    <option value="" disabled selected>Y Axis</option>
+                                    <option value="0">0</option>
+                                    <option value="1">1</option>
+                                    <option value="2">2</option>
+                                    <option value="3">3</option>
+                                    <option value="4">4</option>
+                                    <option value="5">5</option>
+                                    <option value="6">6</option>
+                                    <option value="7">7</option>
+                                    <option value="8">8</option>
+                                    <option value="9">9</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <select id="setup_carrier_orientation" class="setup_input carrier">
+                                    <option value="" disabled selected>Select</option>
+                                    <option value="horizontal">Horizontal</option>
+                                    <option value="vertical">Vertical</option>
+                                </select>
+                            </div>
+
+                            <div class="alignCentre">
+                                <button id="setup_carrier_edit" class="setup_input disabled">Edit</button>
+                            </div>
+
+                            <div class="alignCentre">
+                                <button id="setup_carrier_place" class="setup_input disabled">Place Ship</button>
+                            </div>
+
+                            <!-- Battleship-->   
+                            
+                            <div>
+                                <input type="text" id="setup_battleship_name" class="setup_input disabled battleship" value="Battleship" readonly>
+                            </div>
+
+                            <div>
+                                <select id="setup_battleship_x" class="setup_input disabled battleship">
+                                    <option value="" disabled selected>X Axis</option>
+                                    <option value="0">A</option>
+                                    <option value="1">B</option>
+                                    <option value="2">C</option>
+                                    <option value="3">D</option>
+                                    <option value="4">E</option>
+                                    <option value="5">F</option>
+                                    <option value="6">G</option>
+                                    <option value="7">H</option>
+                                    <option value="8">I</option>
+                                    <option value="9">J</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <select id="setup_battleship_y" class="setup_input disabled battleship">
+                                    <option value="" disabled selected>Y Axis</option>
+                                    <option value="0">0</option>
+                                    <option value="1">1</option>
+                                    <option value="2">2</option>
+                                    <option value="3">3</option>
+                                    <option value="4">4</option>
+                                    <option value="5">5</option>
+                                    <option value="6">6</option>
+                                    <option value="7">7</option>
+                                    <option value="8">8</option>
+                                    <option value="9">9</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <select id="setup_battleship_orientation" class="setup_input disabled battleship">
+                                    <option value="" disabled selected>Select</option>
+                                    <option value="horizontal">Horizontal</option>
+                                    <option value="vertical">Vertical</option>
+                                </select>
+                            </div>
+
+                            <div class="alignCentre">
+                                <button id="setup_battleship_edit" class="setup_input disabled">Edit</button>
+                            </div>
+
+                            <div class="alignCentre">
+                                <button id="setup_battleship_place" class="setup_input disabled">Place Ship</button>
+                            </div>
+                            
+                            <!-- Destroyer -->
+
+                            <div>
+                                <input type="text" id="setup_destroyer_name" class="setup_input disabled destroyer" value="Destroyer" readonly>
+                            </div>
+
+                            <div>
+                                <select id="setup_destroyer_x" class="setup_input disabled destroyer">
+                                    <option value="" disabled selected>X Axis</option>
+                                    <option value="0">A</option>
+                                    <option value="1">B</option>
+                                    <option value="2">C</option>
+                                    <option value="3">D</option>
+                                    <option value="4">E</option>
+                                    <option value="5">F</option>
+                                    <option value="6">G</option>
+                                    <option value="7">H</option>
+                                    <option value="8">I</option>
+                                    <option value="9">J</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <select id="setup_destroyer_y" class="setup_input disabled destroyer">
+                                    <option value="" disabled selected>Y Axis</option>
+                                    <option value="0">0</option>
+                                    <option value="1">1</option>
+                                    <option value="2">2</option>
+                                    <option value="3">3</option>
+                                    <option value="4">4</option>
+                                    <option value="5">5</option>
+                                    <option value="6">6</option>
+                                    <option value="7">7</option>
+                                    <option value="8">8</option>
+                                    <option value="9">9</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <select id="setup_destroyer_orientation" class="setup_input disabled destroyer">
+                                    <option value="" disabled selected>Select</option>
+                                    <option value="horizontal">Horizontal</option>
+                                    <option value="vertical">Vertical</option>
+                                </select>
+                            </div>
+
+                            <div class="alignCentre">
+                                <button id="setup_destroyer_edit" class="setup_input disabled">Edit</button>
+                            </div>
+
+                            <div class="alignCentre">
+                                <button id="setup_destroyer_place" class="setup_input disabled">Place Ship</button>
+                            </div>
+
+                            <!-- Cruiser -->
+
+                            <div>
+                                <input type="text" id="setup_cruiser_name" class="setup_input disabled cruiser" value="Cruiser" readonly>
+                            </div>
+
+                            <div>
+                                <select id="setup_cruiser_x" class="setup_input disabled cruiser">
+                                    <option value="" disabled selected>X Axis</option>
+                                    <option value="0">A</option>
+                                    <option value="1">B</option>
+                                    <option value="2">C</option>
+                                    <option value="3">D</option>
+                                    <option value="4">E</option>
+                                    <option value="5">F</option>
+                                    <option value="6">G</option>
+                                    <option value="7">H</option>
+                                    <option value="8">I</option>
+                                    <option value="9">J</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <select id="setup_cruiser_y" class="setup_input disabled cruiser">
+                                    <option value="" disabled selected>Y Axis</option>
+                                    <option value="0">0</option>
+                                    <option value="1">1</option>
+                                    <option value="2">2</option>
+                                    <option value="3">3</option>
+                                    <option value="4">4</option>
+                                    <option value="5">5</option>
+                                    <option value="6">6</option>
+                                    <option value="7">7</option>
+                                    <option value="8">8</option>
+                                    <option value="9">9</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <select id="setup_cruiser_orientation" class="setup_input disabled cruiser">
+                                    <option value="" disabled selected>Select</option>
+                                    <option value="horizontal">Horizontal</option>
+                                    <option value="vertical">Vertical</option>
+                                </select>
+                            </div>
+
+                            <div class="alignCentre">
+                                <button id="setup_cruiser_edit" class="setup_input disabled">Edit</button>
+                            </div>
+
+                            <div class="alignCentre">
+                                <button id="setup_cruiser_place" class="setup_input disabled">Place Ship</button>
+                            </div>
+
+                            <!-- PATROL BOAT -->
+                            
+                            <div>
+                                <input type="text" id="setup_patrolBoat_name" class="setup_input disabled patrolBoat" value="Patrol Boat" readonly>
+                            </div>
+
+                            <div>
+                                <select id="setup_patrolBoat_x" class="setup_input disabled patrolBoat">
+                                    <option value="" disabled selected>X Axis</option>
+                                    <option value="0">A</option>
+                                    <option value="1">B</option>
+                                    <option value="2">C</option>
+                                    <option value="3">D</option>
+                                    <option value="4">E</option>
+                                    <option value="5">F</option>
+                                    <option value="6">G</option>
+                                    <option value="7">H</option>
+                                    <option value="8">I</option>
+                                    <option value="9">J</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <select id="setup_patrolBoat_y" class="setup_input disabled patrolBoat">
+                                    <option value="" disabled selected>Y Axis</option>
+                                    <option value="0">0</option>
+                                    <option value="1">1</option>
+                                    <option value="2">2</option>
+                                    <option value="3">3</option>
+                                    <option value="4">4</option>
+                                    <option value="5">5</option>
+                                    <option value="6">6</option>
+                                    <option value="7">7</option>
+                                    <option value="8">8</option>
+                                    <option value="9">9</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <select id="setup_patrolBoat_orientation" class="setup_input disabled patrolBoat">
+                                    <option value="" disabled selected>Select</option>
+                                    <option value="horizontal">Horizontal</option>
+                                    <option value="vertical">Vertical</option>
+                                </select>
+                            </div>
+
+                            <div class="alignCentre">
+                                <button id="setup_patrolBoat_edit" class="setup_input disabled">Edit</button>
+                            </div>
+
+                            <div class="alignCentre">
+                                <button id="setup_patrolBoat_place" class="setup_input disabled">Place Ship</button>
+                            </div>
+
+                            <!--  -->
+                            
+                            <div id="setup_confirmFleetPlacementDiv" class="span6 marginTop alignHorizontalCentre">
+                                <button id="setup_confirmFleetPlacementButton" class="disabled">Confirm Fleet placement</button>
+                            </div>
+
+                            <div id="setup_errorDiv" class="span5 marginTop">
+                                <h1 id="setup_errorH1">Error</h1>
+                                <h2 id="setup_errorH2">Error description</h2>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div id="setup_grid" class="setup_containerChild setup_containerRightSide">
+                    
+                     <div id="setup_homeGridWrapper" class="gridWrapper">
+                            
+                        <h1 class="marginBottom">Home Grid</h1>
+
+                        <div id="setup_homeGrid" class="grid">
+                            <div class="empty"></div>
+                            <div class="xLabel">X axis</div>
+                            <div class="yLabel"><span>Y axis</span></div>
+                            <div id="setup_homeGrid_header" class="gridChild gridHeader"></div>
+                            <div id="setup_homeGrid_headerA" class="gridChild gridHeader">A</div>
+                            <div id="setup_homeGrid_headerB" class="gridChild gridHeader">B</div>
+                            <div id="setup_homeGrid_headerC" class="gridChild gridHeader">C</div>
+                            <div id="setup_homeGrid_headerD" class="gridChild gridHeader">D</div>
+                            <div id="setup_homeGrid_headerE" class="gridChild gridHeader">E</div>
+                            <div id="setup_homeGrid_headerF" class="gridChild gridHeader">F</div>
+                            <div id="setup_homeGrid_headerG" class="gridChild gridHeader">G</div>
+                            <div id="setup_homeGrid_headerH" class="gridChild gridHeader">H</div>
+                            <div id="setup_homeGrid_headerI" class="gridChild gridHeader">I</div>
+                            <div id="setup_homeGrid_headerJ" class="gridChild gridHeader">J</div>
+
+                            <div id="setup_homeGrid_header0" class="gridChild gridHeader">0</div>
+                            <div id="setup_homeGrid_A0" class="gridChild water"></div>
+                            <div id="setup_homeGrid_B0" class="gridChild water"></div>
+                            <div id="setup_homeGrid_C0" class="gridChild water"></div>
+                            <div id="setup_homeGrid_D0" class="gridChild water"></div>
+                            <div id="setup_homeGrid_E0" class="gridChild water"></div>
+                            <div id="setup_homeGrid_F0" class="gridChild water"></div>
+                            <div id="setup_homeGrid_G0" class="gridChild water"></div>
+                            <div id="setup_homeGrid_H0" class="gridChild water"></div>
+                            <div id="setup_homeGrid_I0" class="gridChild water"></div>
+                            <div id="setup_homeGrid_J0" class="gridChild water"></div>
+
+                            <div id="setup_homeGrid_header1" class="gridChild gridHeader">1</div>
+                            <div id="setup_homeGrid_A1" class="gridChild water"></div>
+                            <div id="setup_homeGrid_B1" class="gridChild water"></div>
+                            <div id="setup_homeGrid_C1" class="gridChild water"></div>
+                            <div id="setup_homeGrid_D1" class="gridChild water"></div>
+                            <div id="setup_homeGrid_E1" class="gridChild water"></div>
+                            <div id="setup_homeGrid_F1" class="gridChild water"></div>
+                            <div id="setup_homeGrid_G1" class="gridChild water"></div>
+                            <div id="setup_homeGrid_H1" class="gridChild water"></div>
+                            <div id="setup_homeGrid_I1" class="gridChild water"></div>
+                            <div id="setup_homeGrid_J1" class="gridChild water"></div>
+
+                            <div id="setup_homeGrid_header2" class="gridChild gridHeader">2</div>
+                            <div id="setup_homeGrid_A2" class="gridChild water"></div>
+                            <div id="setup_homeGrid_B2" class="gridChild water"></div>
+                            <div id="setup_homeGrid_C2" class="gridChild water"></div>
+                            <div id="setup_homeGrid_D2" class="gridChild water"></div>
+                            <div id="setup_homeGrid_E2" class="gridChild water"></div>
+                            <div id="setup_homeGrid_F2" class="gridChild water"></div>
+                            <div id="setup_homeGrid_G2" class="gridChild water"></div>
+                            <div id="setup_homeGrid_H2" class="gridChild water"></div>
+                            <div id="setup_homeGrid_I2" class="gridChild water"></div>
+                            <div id="setup_homeGrid_J2" class="gridChild water"></div>
+                            
+                            <div id="setup_homeGrid_header3" class="gridChild gridHeader">3</div>
+                            <div id="setup_homeGrid_A3" class="gridChild water"></div>
+                            <div id="setup_homeGrid_B3" class="gridChild water"></div>
+                            <div id="setup_homeGrid_C3" class="gridChild water"></div>
+                            <div id="setup_homeGrid_D3" class="gridChild water"></div>
+                            <div id="setup_homeGrid_E3" class="gridChild water"></div>
+                            <div id="setup_homeGrid_F3" class="gridChild water"></div>
+                            <div id="setup_homeGrid_G3" class="gridChild water"></div>
+                            <div id="setup_homeGrid_H3" class="gridChild water"></div>
+                            <div id="setup_homeGrid_I3" class="gridChild water"></div>
+                            <div id="setup_homeGrid_J3" class="gridChild water"></div>
+
+                            <div id="setup_homeGrid_header4" class="gridChild gridHeader">4</div>
+                            <div id="setup_homeGrid_A4" class="gridChild water"></div>
+                            <div id="setup_homeGrid_B4" class="gridChild water"></div>
+                            <div id="setup_homeGrid_C4" class="gridChild water"></div>
+                            <div id="setup_homeGrid_D4" class="gridChild water"></div>
+                            <div id="setup_homeGrid_E4" class="gridChild water"></div>
+                            <div id="setup_homeGrid_F4" class="gridChild water"></div>
+                            <div id="setup_homeGrid_G4" class="gridChild water"></div>
+                            <div id="setup_homeGrid_H4" class="gridChild water"></div>
+                            <div id="setup_homeGrid_I4" class="gridChild water"></div>
+                            <div id="setup_homeGrid_J4" class="gridChild water"></div>
+
+                            <div id="setup_homeGrid_header5" class="gridChild gridHeader">5</div>
+                            <div id="setup_homeGrid_A5" class="gridChild water"></div>
+                            <div id="setup_homeGrid_B5" class="gridChild water"></div>
+                            <div id="setup_homeGrid_C5" class="gridChild water"></div>
+                            <div id="setup_homeGrid_D5" class="gridChild water"></div>
+                            <div id="setup_homeGrid_E5" class="gridChild water"></div>
+                            <div id="setup_homeGrid_F5" class="gridChild water"></div>
+                            <div id="setup_homeGrid_G5" class="gridChild water"></div>
+                            <div id="setup_homeGrid_H5" class="gridChild water"></div>
+                            <div id="setup_homeGrid_I5" class="gridChild water"></div>
+                            <div id="setup_homeGrid_J5" class="gridChild water"></div>
+
+                            <div id="setup_homeGrid_header6" class="gridChild gridHeader">6</div>
+                            <div id="setup_homeGrid_A6" class="gridChild water"></div>
+                            <div id="setup_homeGrid_B6" class="gridChild water"></div>
+                            <div id="setup_homeGrid_C6" class="gridChild water"></div>
+                            <div id="setup_homeGrid_D6" class="gridChild water"></div>
+                            <div id="setup_homeGrid_E6" class="gridChild water"></div>
+                            <div id="setup_homeGrid_F6" class="gridChild water"></div>
+                            <div id="setup_homeGrid_G6" class="gridChild water"></div>
+                            <div id="setup_homeGrid_H6" class="gridChild water"></div>
+                            <div id="setup_homeGrid_I6" class="gridChild water"></div>
+                            <div id="setup_homeGrid_J6" class="gridChild water"></div>
+
+                            <div id="setup_homeGrid_header7" class="gridChild gridHeader">7</div>
+                            <div id="setup_homeGrid_A7" class="gridChild water"></div>
+                            <div id="setup_homeGrid_B7" class="gridChild water"></div>
+                            <div id="setup_homeGrid_C7" class="gridChild water"></div>
+                            <div id="setup_homeGrid_D7" class="gridChild water"></div>
+                            <div id="setup_homeGrid_E7" class="gridChild water"></div>
+                            <div id="setup_homeGrid_F7" class="gridChild water"></div>
+                            <div id="setup_homeGrid_G7" class="gridChild water"></div>
+                            <div id="setup_homeGrid_H7" class="gridChild water"></div>
+                            <div id="setup_homeGrid_I7" class="gridChild water"></div>
+                            <div id="setup_homeGrid_J7" class="gridChild water"></div>
+
+                            <div id="setup_homeGrid_header8" class="gridChild gridHeader">8</div>
+                            <div id="setup_homeGrid_A8" class="gridChild water"></div>
+                            <div id="setup_homeGrid_B8" class="gridChild water"></div>
+                            <div id="setup_homeGrid_C8" class="gridChild water"></div>
+                            <div id="setup_homeGrid_D8" class="gridChild water"></div>
+                            <div id="setup_homeGrid_E8" class="gridChild water"></div>
+                            <div id="setup_homeGrid_F8" class="gridChild water"></div>
+                            <div id="setup_homeGrid_G8" class="gridChild water"></div>
+                            <div id="setup_homeGrid_H8" class="gridChild water"></div>
+                            <div id="setup_homeGrid_I8" class="gridChild water"></div>
+                            <div id="setup_homeGrid_J8" class="gridChild water"></div>
+
+                            <div id="setup_homeGrid_header9" class="gridChild gridHeader">9</div>
+                            <div id="setup_homeGrid_A9" class="gridChild water"></div>
+                            <div id="setup_homeGrid_B9" class="gridChild water"></div>
+                            <div id="setup_homeGrid_C9" class="gridChild water"></div>
+                            <div id="setup_homeGrid_D9" class="gridChild water"></div>
+                            <div id="setup_homeGrid_E9" class="gridChild water"></div>
+                            <div id="setup_homeGrid_F9" class="gridChild water"></div>
+                            <div id="setup_homeGrid_G9" class="gridChild water"></div>
+                            <div id="setup_homeGrid_H9" class="gridChild water"></div>
+                            <div id="setup_homeGrid_I9" class="gridChild water"></div>
+                            <div id="setup_homeGrid_J9" class="gridChild water"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="activePlay" class="layer" >
+
+            <div id="activePlay_container">
+
+                <div id="activePlay_containerHeader" class="span3 logoMargin alignHorizontalCentre">
+
+                    <img src="/assets/images/logos/logo_text.png" alt="Battleships text logo">
+
+                </div>
+
+                <div id="activePlay_containerLeftSide" class="alignHorizontalCentre">
+
+                    <div id="activePlay_homeGridWrapper" class="gridWrapper">
+
+                        <h1 class="marginBottom">Home Grid</h1>
+
+                        <div id="activePlay_homeGrid" class="grid">
+
+                            <div class="empty"></div>
+                            <div class="xLabel">X axis</div>
+                            <div class="yLabel"><span>Y axis</span></div>
+                            <div id="activePlay_homeGrid_header" class="gridChild gridHeader"></div>
+                            <div id="activePlay_homeGrid_headerA" class="gridChild gridHeader">A</div>
+                            <div id="activePlay_homeGrid_headerB" class="gridChild gridHeader">B</div>
+                            <div id="activePlay_homeGrid_headerC" class="gridChild gridHeader">C</div>
+                            <div id="activePlay_homeGrid_headerD" class="gridChild gridHeader">D</div>
+                            <div id="activePlay_homeGrid_headerE" class="gridChild gridHeader">E</div>
+                            <div id="activePlay_homeGrid_headerF" class="gridChild gridHeader">F</div>
+                            <div id="activePlay_homeGrid_headerG" class="gridChild gridHeader">G</div>
+                            <div id="activePlay_homeGrid_headerH" class="gridChild gridHeader">H</div>
+                            <div id="activePlay_homeGrid_headerI" class="gridChild gridHeader">I</div>
+                            <div id="activePlay_homeGrid_headerJ" class="gridChild gridHeader">J</div>
+
+                            <div id="activePlay_homeGrid_header0" class="gridChild gridHeader">0</div>
+                            <div id="activePlay_homeGrid_A0" class="gridChild water"></div>
+                            <div id="activePlay_homeGrid_B0" class="gridChild water"></div>
+                            <div id="activePlay_homeGrid_C0" class="gridChild water"></div>
+                            <div id="activePlay_homeGrid_D0" class="gridChild water"></div>
+                            <div id="activePlay_homeGrid_E0" class="gridChild water"></div>
+                            <div id="activePlay_homeGrid_F0" class="gridChild water"></div>
+                            <div id="activePlay_homeGrid_G0" class="gridChild water"></div>
+                            <div id="activePlay_homeGrid_H0" class="gridChild water"></div>
+                            <div id="activePlay_homeGrid_I0" class="gridChild water"></div>
+                            <div id="activePlay_homeGrid_J0" class="gridChild water"></div>
+
+                            <div id="activePlay_homeGrid_header1" class="gridChild gridHeader">1</div>
+                            <div id="activePlay_homeGrid_A1" class="gridChild water"></div>
+                            <div id="activePlay_homeGrid_B1" class="gridChild water"></div>
+                            <div id="activePlay_homeGrid_C1" class="gridChild water"></div>
+                            <div id="activePlay_homeGrid_D1" class="gridChild water"></div>
+                            <div id="activePlay_homeGrid_E1" class="gridChild water"></div>
+                            <div id="activePlay_homeGrid_F1" class="gridChild water"></div>
+                            <div id="activePlay_homeGrid_G1" class="gridChild water"></div>
+                            <div id="activePlay_homeGrid_H1" class="gridChild water"></div>
+                            <div id="activePlay_homeGrid_I1" class="gridChild water"></div>
+                            <div id="activePlay_homeGrid_J1" class="gridChild water"></div>
+
+                            <div id="activePlay_homeGrid_header2" class="gridChild gridHeader">2</div>
+                            <div id="activePlay_homeGrid_A2" class="gridChild water"></div>
+                            <div id="activePlay_homeGrid_B2" class="gridChild water"></div>
+                            <div id="activePlay_homeGrid_C2" class="gridChild water"></div>
+                            <div id="activePlay_homeGrid_D2" class="gridChild water"></div>
+                            <div id="activePlay_homeGrid_E2" class="gridChild water"></div>
+                            <div id="activePlay_homeGrid_F2" class="gridChild water"></div>
+                            <div id="activePlay_homeGrid_G2" class="gridChild water"></div>
+                            <div id="activePlay_homeGrid_H2" class="gridChild water"></div>
+                            <div id="activePlay_homeGrid_I2" class="gridChild water"></div>
+                            <div id="activePlay_homeGrid_J2" class="gridChild water"></div>
+                            
+                            <div id="activePlay_homeGrid_header3" class="gridChild gridHeader">3</div>
+                            <div id="activePlay_homeGrid_A3" class="gridChild water"></div>
+                            <div id="activePlay_homeGrid_B3" class="gridChild water"></div>
+                            <div id="activePlay_homeGrid_C3" class="gridChild water"></div>
+                            <div id="activePlay_homeGrid_D3" class="gridChild water"></div>
+                            <div id="activePlay_homeGrid_E3" class="gridChild water"></div>
+                            <div id="activePlay_homeGrid_F3" class="gridChild water"></div>
+                            <div id="activePlay_homeGrid_G3" class="gridChild water"></div>
+                            <div id="activePlay_homeGrid_H3" class="gridChild water"></div>
+                            <div id="activePlay_homeGrid_I3" class="gridChild water"></div>
+                            <div id="activePlay_homeGrid_J3" class="gridChild water"></div>
+
+                            <div id="activePlay_homeGrid_header4" class="gridChild gridHeader">4</div>
+                            <div id="activePlay_homeGrid_A4" class="gridChild water"></div>
+                            <div id="activePlay_homeGrid_B4" class="gridChild water"></div>
+                            <div id="activePlay_homeGrid_C4" class="gridChild water"></div>
+                            <div id="activePlay_homeGrid_D4" class="gridChild water"></div>
+                            <div id="activePlay_homeGrid_E4" class="gridChild water"></div>
+                            <div id="activePlay_homeGrid_F4" class="gridChild water"></div>
+                            <div id="activePlay_homeGrid_G4" class="gridChild water"></div>
+                            <div id="activePlay_homeGrid_H4" class="gridChild water"></div>
+                            <div id="activePlay_homeGrid_I4" class="gridChild water"></div>
+                            <div id="activePlay_homeGrid_J4" class="gridChild water"></div>
+
+                            <div id="activePlay_homeGrid_header5" class="gridChild gridHeader">5</div>
+                            <div id="activePlay_homeGrid_A5" class="gridChild water"></div>
+                            <div id="activePlay_homeGrid_B5" class="gridChild water"></div>
+                            <div id="activePlay_homeGrid_C5" class="gridChild water"></div>
+                            <div id="activePlay_homeGrid_D5" class="gridChild water"></div>
+                            <div id="activePlay_homeGrid_E5" class="gridChild water"></div>
+                            <div id="activePlay_homeGrid_F5" class="gridChild water"></div>
+                            <div id="activePlay_homeGrid_G5" class="gridChild water"></div>
+                            <div id="activePlay_homeGrid_H5" class="gridChild water"></div>
+                            <div id="activePlay_homeGrid_I5" class="gridChild water"></div>
+                            <div id="activePlay_homeGrid_J5" class="gridChild water"></div>
+
+                            <div id="activePlay_homeGrid_header6" class="gridChild gridHeader">6</div>
+                            <div id="activePlay_homeGrid_A6" class="gridChild water"></div>
+                            <div id="activePlay_homeGrid_B6" class="gridChild water"></div>
+                            <div id="activePlay_homeGrid_C6" class="gridChild water"></div>
+                            <div id="activePlay_homeGrid_D6" class="gridChild water"></div>
+                            <div id="activePlay_homeGrid_E6" class="gridChild water"></div>
+                            <div id="activePlay_homeGrid_F6" class="gridChild water"></div>
+                            <div id="activePlay_homeGrid_G6" class="gridChild water"></div>
+                            <div id="activePlay_homeGrid_H6" class="gridChild water"></div>
+                            <div id="activePlay_homeGrid_I6" class="gridChild water"></div>
+                            <div id="activePlay_homeGrid_J6" class="gridChild water"></div>
+
+                            <div id="activePlay_homeGrid_header7" class="gridChild gridHeader">7</div>
+                            <div id="activePlay_homeGrid_A7" class="gridChild water"></div>
+                            <div id="activePlay_homeGrid_B7" class="gridChild water"></div>
+                            <div id="activePlay_homeGrid_C7" class="gridChild water"></div>
+                            <div id="activePlay_homeGrid_D7" class="gridChild water"></div>
+                            <div id="activePlay_homeGrid_E7" class="gridChild water"></div>
+                            <div id="activePlay_homeGrid_F7" class="gridChild water"></div>
+                            <div id="activePlay_homeGrid_G7" class="gridChild water"></div>
+                            <div id="activePlay_homeGrid_H7" class="gridChild water"></div>
+                            <div id="activePlay_homeGrid_I7" class="gridChild water"></div>
+                            <div id="activePlay_homeGrid_J7" class="gridChild water"></div>
+
+                            <div id="activePlay_homeGrid_header8" class="gridChild gridHeader">8</div>
+                            <div id="activePlay_homeGrid_A8" class="gridChild water"></div>
+                            <div id="activePlay_homeGrid_B8" class="gridChild water"></div>
+                            <div id="activePlay_homeGrid_C8" class="gridChild water"></div>
+                            <div id="activePlay_homeGrid_D8" class="gridChild water"></div>
+                            <div id="activePlay_homeGrid_E8" class="gridChild water"></div>
+                            <div id="activePlay_homeGrid_F8" class="gridChild water"></div>
+                            <div id="activePlay_homeGrid_G8" class="gridChild water"></div>
+                            <div id="activePlay_homeGrid_H8" class="gridChild water"></div>
+                            <div id="activePlay_homeGrid_I8" class="gridChild water"></div>
+                            <div id="activePlay_homeGrid_J8" class="gridChild water"></div>
+
+                            <div id="activePlay_homeGrid_header9" class="gridChild gridHeader">9</div>
+                            <div id="activePlay_homeGrid_A9" class="gridChild water"></div>
+                            <div id="activePlay_homeGrid_B9" class="gridChild water"></div>
+                            <div id="activePlay_homeGrid_C9" class="gridChild water"></div>
+                            <div id="activePlay_homeGrid_D9" class="gridChild water"></div>
+                            <div id="activePlay_homeGrid_E9" class="gridChild water"></div>
+                            <div id="activePlay_homeGrid_F9" class="gridChild water"></div>
+                            <div id="activePlay_homeGrid_G9" class="gridChild water"></div>
+                            <div id="activePlay_homeGrid_H9" class="gridChild water"></div>
+                            <div id="activePlay_homeGrid_I9" class="gridChild water"></div>
+                            <div id="activePlay_homeGrid_J9" class="gridChild water"></div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div id="activePlay_containerMiddle" class="activePlay_containerMiddle alignHorizontalCentre">
+
+                    <div id="playerActionWrapper">
+
+                        <h1 class="marginBottom">Player's Turn</h1>
+
+                        <div id="activePlay_playerAction">
+
+                            <h2 class="span2 alignHorizontalCentre">Select Target</h2>
+
+                            <label for="activePlay_shotCoordinateX">X Axis:</label>
+
+                            <select id="activePlay_shotCoordinateX" class="width50Percent">
+                                <option value="" disabled selected>Letter</option>
+                                <option value="0">A</option>
+                                <option value="1">B</option>
+                                <option value="2">C</option>
+                                <option value="3">D</option>
+                                <option value="4">E</option>
+                                <option value="5">F</option>
+                                <option value="6">G</option>
+                                <option value="7">H</option>
+                                <option value="8">I</option>
+                                <option value="9">J</option>
+                            </select>
+
+                            <label for="activePlay_shotCoordinateY" class="">Y Axis:</label>
+
+                            <select id="activePlay_shotCoordinateY" class="width50Percent">
+                                <option value="" disabled selected>Number</option>
+                                <option value="0">0</option>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                                <option value="5">5</option>
+                                <option value="6">6</option>
+                                <option value="7">7</option>
+                                <option value="8">8</option>
+                                <option value="9">9</option>
+
+                            </select>
+
+                            <button id="activePlay_fireAtTarget" class="marginTop disabled">Fire at target</button>    
+
+                        </div>
+
+                        <div id="activePlay_playerActionFeedback" class=" marginTop marginBottom feedback feedbackSunk">
+
+                            <h1>Feedback</h1>
+
+                            <h3 class="marginTop">DETAILS</h3>
+
+                            <button id="activePlay_playerActionFeedbackOkButton">OK</button>
+
+                        </div>
+
+                    </div>
+                
+                </div>
+
+                <div id="activePlay_containerRightSide" class="alignHorizontalCentre">
+                            
+                    <div id="activePlay_targetGridWrapper" class="gridWrapper">
+
+                        <h1 class="marginBottom">Target Grid</h1>
+
+                        <div id="activePlay_targetGrid" class="grid">
+
+                            <div class="empty"></div>
+                            <div class="xLabel">X axis</div>
+                            <div class="yLabel"><span>Y axis</span></div>
+                            <div id="activePlay_targetGrid_header" class="gridChild gridHeader"></div>
+                            <div id="activePlay_targetGrid_headerA" class="gridChild gridHeader">A</div>
+                            <div id="activePlay_targetGrid_headerB" class="gridChild gridHeader">B</div>
+                            <div id="activePlay_targetGrid_headerC" class="gridChild gridHeader">C</div>
+                            <div id="activePlay_targetGrid_headerD" class="gridChild gridHeader">D</div>
+                            <div id="activePlay_targetGrid_headerE" class="gridChild gridHeader">E</div>
+                            <div id="activePlay_targetGrid_headerF" class="gridChild gridHeader">F</div>
+                            <div id="activePlay_targetGrid_headerG" class="gridChild gridHeader">G</div>
+                            <div id="activePlay_targetGrid_headerH" class="gridChild gridHeader">H</div>
+                            <div id="activePlay_targetGrid_headerI" class="gridChild gridHeader">I</div>
+                            <div id="activePlay_targetGrid_headerJ" class="gridChild gridHeader">J</div>
+
+                            <div id="activePlay_targetGrid_header0" class="gridChild gridHeader">0</div>
+                            <div id="activePlay_targetGrid_A0" class="gridChild water"></div>
+                            <div id="activePlay_targetGrid_B0" class="gridChild water"></div>
+                            <div id="activePlay_targetGrid_C0" class="gridChild water"></div>
+                            <div id="activePlay_targetGrid_D0" class="gridChild water"></div>
+                            <div id="activePlay_targetGrid_E0" class="gridChild water"></div>
+                            <div id="activePlay_targetGrid_F0" class="gridChild water"></div>
+                            <div id="activePlay_targetGrid_G0" class="gridChild water"></div>
+                            <div id="activePlay_targetGrid_H0" class="gridChild water"></div>
+                            <div id="activePlay_targetGrid_I0" class="gridChild water"></div>
+                            <div id="activePlay_targetGrid_J0" class="gridChild water"></div>
+
+                            <div id="activePlay_targetGrid_header1" class="gridChild gridHeader">1</div>
+                            <div id="activePlay_targetGrid_A1" class="gridChild water"></div>
+                            <div id="activePlay_targetGrid_B1" class="gridChild water"></div>
+                            <div id="activePlay_targetGrid_C1" class="gridChild water"></div>
+                            <div id="activePlay_targetGrid_D1" class="gridChild water"></div>
+                            <div id="activePlay_targetGrid_E1" class="gridChild water "></div>
+                            <div id="activePlay_targetGrid_F1" class="gridChild water"></div>
+                            <div id="activePlay_targetGrid_G1" class="gridChild water"></div>
+                            <div id="activePlay_targetGrid_H1" class="gridChild water"></div>
+                            <div id="activePlay_targetGrid_I1" class="gridChild water"></div>
+                            <div id="activePlay_targetGrid_J1" class="gridChild water"></div>
+
+                            <div id="activePlay_targetGrid_header2" class="gridChild gridHeader">2</div>
+                            <div id="activePlay_targetGrid_A2" class="gridChild water"></div>
+                            <div id="activePlay_targetGrid_B2" class="gridChild water"></div>
+                            <div id="activePlay_targetGrid_C2" class="gridChild water"></div>
+                            <div id="activePlay_targetGrid_D2" class="gridChild water"></div>
+                            <div id="activePlay_targetGrid_E2" class="gridChild water"></div>
+                            <div id="activePlay_targetGrid_F2" class="gridChild water"></div>
+                            <div id="activePlay_targetGrid_G2" class="gridChild water"></div>
+                            <div id="activePlay_targetGrid_H2" class="gridChild water"></div>
+                            <div id="activePlay_targetGrid_I2" class="gridChild water"></div>
+                            <div id="activePlay_targetGrid_J2" class="gridChild water"></div>
+                            
+                            <div id="activePlay_targetGrid_header3" class="gridChild gridHeader">3</div>
+                            <div id="activePlay_targetGrid_A3" class="gridChild water"></div>
+                            <div id="activePlay_targetGrid_B3" class="gridChild water"></div>
+                            <div id="activePlay_targetGrid_C3" class="gridChild water"></div>
+                            <div id="activePlay_targetGrid_D3" class="gridChild water"></div>
+                            <div id="activePlay_targetGrid_E3" class="gridChild water"></div>
+                            <div id="activePlay_targetGrid_F3" class="gridChild water"></div>
+                            <div id="activePlay_targetGrid_G3" class="gridChild water"></div>
+                            <div id="activePlay_targetGrid_H3" class="gridChild water"></div>
+                            <div id="activePlay_targetGrid_I3" class="gridChild water"></div>
+                            <div id="activePlay_targetGrid_J3" class="gridChild water"></div>
+
+                            <div id="activePlay_targetGrid_header4" class="gridChild gridHeader">4</div>
+                            <div id="activePlay_targetGrid_A4" class="gridChild water"></div>
+                            <div id="activePlay_targetGrid_B4" class="gridChild water"></div>
+                            <div id="activePlay_targetGrid_C4" class="gridChild water"></div>
+                            <div id="activePlay_targetGrid_D4" class="gridChild water"></div>
+                            <div id="activePlay_targetGrid_E4" class="gridChild water"></div>
+                            <div id="activePlay_targetGrid_F4" class="gridChild water"></div>
+                            <div id="activePlay_targetGrid_G4" class="gridChild water"></div>
+                            <div id="activePlay_targetGrid_H4" class="gridChild water"></div>
+                            <div id="activePlay_targetGrid_I4" class="gridChild water"></div>
+                            <div id="activePlay_targetGrid_J4" class="gridChild water"></div>
+
+                            <div id="activePlay_targetGrid_header5" class="gridChild gridHeader">5</div>
+                            <div id="activePlay_targetGrid_A5" class="gridChild water"></div>
+                            <div id="activePlay_targetGrid_B5" class="gridChild water"></div>
+                            <div id="activePlay_targetGrid_C5" class="gridChild water"></div>
+                            <div id="activePlay_targetGrid_D5" class="gridChild water"></div>
+                            <div id="activePlay_targetGrid_E5" class="gridChild water"></div>
+                            <div id="activePlay_targetGrid_F5" class="gridChild water"></div>
+                            <div id="activePlay_targetGrid_G5" class="gridChild water"></div>
+                            <div id="activePlay_targetGrid_H5" class="gridChild water"></div>
+                            <div id="activePlay_targetGrid_I5" class="gridChild water"></div>
+                            <div id="activePlay_targetGrid_J5" class="gridChild water"></div>
+
+                            <div id="activePlay_targetGrid_header6" class="gridChild gridHeader">6</div>
+                            <div id="activePlay_targetGrid_A6" class="gridChild water"></div>
+                            <div id="activePlay_targetGrid_B6" class="gridChild water"></div>
+                            <div id="activePlay_targetGrid_C6" class="gridChild water"></div>
+                            <div id="activePlay_targetGrid_D6" class="gridChild water"></div>
+                            <div id="activePlay_targetGrid_E6" class="gridChild water"></div>
+                            <div id="activePlay_targetGrid_F6" class="gridChild water"></div>
+                            <div id="activePlay_targetGrid_G6" class="gridChild water"></div>
+                            <div id="activePlay_targetGrid_H6" class="gridChild water"></div>
+                            <div id="activePlay_targetGrid_I6" class="gridChild water"></div>
+                            <div id="activePlay_targetGrid_J6" class="gridChild water"></div>
+
+                            <div id="activePlay_targetGrid_header7" class="gridChild gridHeader">7</div>
+                            <div id="activePlay_targetGrid_A7" class="gridChild water"></div>
+                            <div id="activePlay_targetGrid_B7" class="gridChild water"></div>
+                            <div id="activePlay_targetGrid_C7" class="gridChild water"></div>
+                            <div id="activePlay_targetGrid_D7" class="gridChild water"></div>
+                            <div id="activePlay_targetGrid_E7" class="gridChild water"></div>
+                            <div id="activePlay_targetGrid_F7" class="gridChild water"></div>
+                            <div id="activePlay_targetGrid_G7" class="gridChild water"></div>
+                            <div id="activePlay_targetGrid_H7" class="gridChild water"></div>
+                            <div id="activePlay_targetGrid_I7" class="gridChild water"></div>
+                            <div id="activePlay_targetGrid_J7" class="gridChild water"></div>
+
+                            <div id="activePlay_targetGrid_header8" class="gridChild gridHeader">8</div>
+                            <div id="activePlay_targetGrid_A8" class="gridChild water"></div>
+                            <div id="activePlay_targetGrid_B8" class="gridChild water"></div>
+                            <div id="activePlay_targetGrid_C8" class="gridChild water"></div>
+                            <div id="activePlay_targetGrid_D8" class="gridChild water"></div>
+                            <div id="activePlay_targetGrid_E8" class="gridChild water"></div>
+                            <div id="activePlay_targetGrid_F8" class="gridChild water"></div>
+                            <div id="activePlay_targetGrid_G8" class="gridChild water"></div>
+                            <div id="activePlay_targetGrid_H8" class="gridChild water"></div>
+                            <div id="activePlay_targetGrid_I8" class="gridChild water"></div>
+                            <div id="activePlay_targetGrid_J8" class="gridChild water"></div>
+
+                            <div id="activePlay_targetGrid_header9" class="gridChild gridHeader">9</div>
+                            <div id="activePlay_targetGrid_A9" class="gridChild water"></div>
+                            <div id="activePlay_targetGrid_B9" class="gridChild water"></div>
+                            <div id="activePlay_targetGrid_C9" class="gridChild water"></div>
+                            <div id="activePlay_targetGrid_D9" class="gridChild water"></div>
+                            <div id="activePlay_targetGrid_E9" class="gridChild water"></div>
+                            <div id="activePlay_targetGrid_F9" class="gridChild water"></div>
+                            <div id="activePlay_targetGrid_G9" class="gridChild water"></div>
+                            <div id="activePlay_targetGrid_H9" class="gridChild water"></div>
+                            <div id="activePlay_targetGrid_I9" class="gridChild water"></div>
+                            <div id="activePlay_targetGrid_J9" class="gridChild water"></div>
+
+                        </div>
+
+                    </div>
+                
+                </div>
+
+                <div id="activePlay_containerFooter" class="span3 alignHorizontalCentre alignVerticalMiddle">
+                                                            
+                    <!-- footer -->
+                
+                </div>
+                
+            </div>
+
+        </div>
+
+        <div id="gameOver" class="layer alignHorizontalCentre alignVerticalMiddle" >
+            
+            <div id="gameOver_box" class="defeat">
+
+                <div id="gameOver_boxBackground">
+
+                    <img src="/assets/images/logos/fleet.png" alt="Fleet" class="logo fleetImage victoryMarker">
+                    <img src="/assets/images/logos/fleet_destroyed.png" alt="Fleet destroyed" class="logo fleetImage defeatMarker">
+
+                </div>
+                
+
+                <div id="gameOver_boxForeground">
+
+                    <!-- Row 1 -->
+                    <div class="gameOver_boxForegroundRow1 span4"></div>
+
+                    <!-- Row 2 -->
+                    <div class="gameOver_boxForegroundRow2"></div>
+
+                    <div class="gameOver_boxForegroundRow2 span2">
+
+                        <div id="gameOver_boxForegroundRow2Flex">
+
+                            <img src="/assets/images/logos/victory.png" alt="victory badge" class="badge victoryMarker">
+                            <img src="/assets/images/logos/defeat.png" alt="defeated badge" class="badge defeatMarker">
+                        
+                            <button id="exitButton" class="marginTop">Exit</button>
+                            <button id="playAgainButton" class="marginTop">Play Again</button>
+
+                        </div>
+
+                    </div>
+
+                    <div class="gameOver_boxForegroundRow2"></div>
+
+                    <!-- Row 3 -->
+                    <div class="gameOver_boxForegroundRow3 span4"></div>
+
+                </div>
+
+            </div>
+
+        </div>   
+
+    </body>
+
+</html>

@@ -1,6 +1,6 @@
 //  LOGIC - The brains, Handles pure math, score calculations, and rule validations (zero DOM, zero state mutation). It calculates outcomes (e.g., did the player win?, what is the score?).
 
-import { shipPlacementData } from "./ui.js";
+// import { shipPlacementData } from "./ui.js";
 
 // SETUP
 
@@ -52,7 +52,7 @@ import { shipPlacementData } from "./ui.js";
             if(shipPlacementData[shipName].orientation.value === "horizontal"){
                 console.log(`${shipName} segment #${i+1} (X:${calculateXCoordinateAsLetter(Number(shipPlacementData[shipName].x.value) + i)}, Y:${Number(shipPlacementData[shipName].y.value)})`);
                 shipPlacementData[shipName].segments.push({
-                    x : Number(shipPlacementData[shipName].x.value + i),
+                    x : Number(shipPlacementData[shipName].x.value) + i,
                     y : Number(shipPlacementData[shipName].y.value),
                 });
             }
@@ -61,7 +61,7 @@ import { shipPlacementData } from "./ui.js";
                 console.log(`${shipName} segment #${i+1} (X:${calculateXCoordinateAsLetter(Number(shipPlacementData[shipName].x.value))}, Y:${Number(shipPlacementData[shipName].y.value) + i})`);
                 shipPlacementData[shipName].segments.push({
                     x : Number(shipPlacementData[shipName].x.value),
-                    y : Number(shipPlacementData[shipName].y.value + i),
+                    y : Number(shipPlacementData[shipName].y.value) + i,
                 });
             }
 

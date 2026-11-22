@@ -3,7 +3,7 @@
 
 // IMPORT VARIABLES & FUNCTIONS 
     import { startGame } from "./flow.js";
-    import { shipPlacementData } from "./ui.js";
+    import { shipPlacementData } from "./state.js";
     import { enablePlaceButton } from "./ui.js";
     import { placeShip } from "./flow.js";
     import { editShip } from "./flow.js";

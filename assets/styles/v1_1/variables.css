@@ -1,0 +1,38 @@
+/* === VARIABLES.CSS === */
+/* ### ### */
+
+:root {
+
+    /* ### INPUTS ### */
+
+    
+    /* ERROR */
+    --errorBackground: blueviolet;
+
+
+    /* MISS */
+    --missBackground: blue;
+
+
+    /* HIT */
+    --hitBackground: orange;
+
+
+    /* SUNK */
+    --sunkBackground: red;
+
+
+    /* ### GRID ### */
+    
+        --gridHeaderBackground: #777777;
+        --gridHeaderColour: white;
+        --gridHeaderFont-Weight: bold;
+        --gridHeaderFont-Size: large;
+        
+        --gridBackground: lightblue;
+        
+        --gridBorder: black;
+
+        --gridLabelBackground: brown;
+
+}

@@ -1,12 +1,68 @@
 // STATE - The data. Tracks state and game data. Holds the raw variables (player stats, scores, current phase string). It has zero knowledge of HTML elements and zero knowledge of math rules. It only updates and returns data.
 
 // IMPORT
-    import { shipPlacementData } from './ui.js';
     import { showGameStateDetails } from './ui.js';
     import { showLayer } from './ui.js';
 
 // STATE
     export let gameState; // main state object
+
+    export const shipPlacementData = {
+            carrier:{
+                name: document.getElementById("setup_carrier_name"),
+                x: document.getElementById("setup_carrier_x"),
+                y: document.getElementById("setup_carrier_y"),
+                orientation: document.getElementById("setup_carrier_orientation"),
+                editButton: document.getElementById("setup_carrier_edit"),
+                placeButton: document.getElementById("setup_carrier_place"),
+                length: 5,
+                segments: [],
+            },
+    
+            battleship:{
+                name: document.getElementById("setup_battleship_name"),
+                x: document.getElementById("setup_battleship_x"),
+                y: document.getElementById("setup_battleship_y"),
+                orientation: document.getElementById("setup_battleship_orientation"),
+                editButton: document.getElementById("setup_battleship_edit"),
+                placeButton: document.getElementById("setup_battleship_place"),
+                length: 4,
+                segments: [],
+            },
+    
+            destroyer:{
+                name: document.getElementById("setup_destroyer_name"),
+                x: document.getElementById("setup_destroyer_x"),
+                y: document.getElementById("setup_destroyer_y"),
+                orientation: document.getElementById("setup_destroyer_orientation"),
+                editButton: document.getElementById("setup_destroyer_edit"),
+                placeButton: document.getElementById("setup_destroyer_place"),
+                length: 3,
+                segments: [],
+            },
+    
+            cruiser:{
+                name: document.getElementById("setup_cruiser_name"),
+                x: document.getElementById("setup_cruiser_x"),
+                y: document.getElementById("setup_cruiser_y"),
+                orientation: document.getElementById("setup_cruiser_orientation"),
+                editButton: document.getElementById("setup_cruiser_edit"),
+                placeButton: document.getElementById("setup_cruiser_place"),
+                length: 3,
+                segments: [],
+            },
+    
+            patrolBoat:{
+                name: document.getElementById("setup_patrolBoat_name"),
+                x: document.getElementById("setup_patrolBoat_x"),
+                y: document.getElementById("setup_patrolBoat_y"),
+                orientation: document.getElementById("setup_patrolBoat_orientation"),
+                editButton: document.getElementById("setup_patrolBoat_edit"),
+                placeButton: document.getElementById("setup_patrolBoat_place"),
+                length: 2,
+                segments: [],
+            },
+    }
 
     export function resetGameState(){
         gameState = {
@@ -23,18 +79,18 @@
             },
 
             layer: null, 
-            currentTurn: "player",
+            currentTurn: "user",
         }
     }
 
     export function changeGameState(value){
-        gameState.layer = value;
-        showLayer(value);
+        // gameState.layer = value;
+        // showLayer(value);
         showGameStateDetails();
     }
 
 
-// STATE > GRIDS    
+// GRIDS    
     function createEmptyGrid(){
 
         const grid = [];
@@ -60,7 +116,7 @@
     }
 
     
-// STATE > FLEET
+// FLEET
     function createShip(id, name, length) {
 
         const ship = {
@@ -99,7 +155,7 @@
         gameState.computer.ships = createFleet();
     }
 
-// STATE TURN
+// TURN
     function endTurn(){}
 
 // SHIP PLACEMENT DATA
