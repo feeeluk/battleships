@@ -157,18 +157,20 @@
 
         // FUNCTIONS
 
-        export function changeStateOfActiveGame(newState){
+            // GAMEWIDE
 
-            appState.activeGame = newState;
+            export function changeStateOfActiveGame(newState){
 
-        }
+                appState.activeGame = newState;
 
-        export function changeStateOfPlayerTurn(newState){
+            }
 
-            gameState.currentTurn = newState;
+            export function changeStateOfPlayerTurn(newState){
 
-        }
+                gameState.currentTurn = newState;
 
-// SETUP
+            }
 
-    // show place ship button
+            // SETUP
+
+            

@@ -12,7 +12,7 @@
 // VARIABLES
     const initialisationStartGameButton = document.getElementById("initialisationStartGameButton");
     
-    // assign functions to variables - ship placement dropdown menus 
+    // assign functions to variables - enable the 'place' button 
     const checkCarrierInputs = () => {
         enablePlaceButton("carrier");
     };
@@ -33,7 +33,7 @@
         enablePlaceButton("patrolBoat");
     };
 
-    // assign function to variables - place Ship
+    // assign function to variables - place the Ship
     const placeCarrier = () => {
         placeShip("carrier");
     };

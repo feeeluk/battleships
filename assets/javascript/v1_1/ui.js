@@ -30,3 +30,14 @@
         }
 
     }
+
+    // SETUP
+
+    export function enablePlaceButton(ship){
+    
+        const buttonId = "setup_" + ship + "_place";
+        const placeButton = document.getElementById(buttonId);
+
+        placeButton.classList.remove("disabled");
+    
+    }
