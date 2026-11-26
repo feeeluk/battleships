@@ -4,47 +4,104 @@
     // It controls showing and hiding the CSS layers, rendering text to the screen, showing text in console
     // It takes data passed to it and displays it
 
-    export function showLayer(layerName) {
+    // SITEWIDE
+    
+        export function showLayer(layerName) {
 
-        // Get all elements with the class 'layer' and hide them
-        const layers = document.querySelectorAll('.layer');
+            // Get all elements with the class 'layer' and hide them
+            const layers = document.querySelectorAll('.layer');
 
-            layers.forEach(layer => {
+                layers.forEach(layer => {
+                
+                    layer.style.visibility = "hidden";
+            });
+
+            // Find the specific target layer and make it visible
+            const targetLayer = document.getElementById(layerName);
+
+            if (targetLayer){
+
+                targetLayer.style.visibility = "visible";
+
+            }
             
-                layer.style.visibility = "hidden";
-        });
+            else {
 
-        // Find the specific target layer and make it visible
-        const targetLayer = document.getElementById(layerName);
-
-        if (targetLayer){
-
-            targetLayer.style.visibility = "visible";
+                console.error(`Layer with ID "${layerName}" not found!`);
+                
+            }
 
         }
-        
-        else {
 
-            console.error(`Layer with ID "${layerName}" not found!`);
-            
+        export function showInConsole(information){
+            console.log(information);
         }
-
-    }
 
     // SETUP
 
-    export function toggleEnableEditPlacedShipButton(ship){
+        export function toggleEnableEditPlacedShipButton(ship){
 
-        const buttonId = "setup_" + ship + "_edit";
-        const placeButton = document.getElementById(buttonId);
+            const buttonId = "setup_" + ship + "_edit";
+            const placeButton = document.getElementById(buttonId);
 
-        placeButton.classList.toggle("disabled");
-    }
-    
-    export function toggleEnablePlaceShipButton(ship){
+            placeButton.classList.toggle("disabled");
+        }
+        
+        export function toggleEnablePlaceShipButton(ship){
 
-        const buttonId = "setup_" + ship + "_place";
-        const placeButton = document.getElementById(buttonId);
+            const buttonId = "setup_" + ship + "_place";
+            const placeButton = document.getElementById(buttonId);
 
-        placeButton.classList.toggle("disabled");
-    }
+            placeButton.classList.toggle("disabled");
+        }
+
+        export function calculateXCoordinateAsLetter(x){
+        
+            let value;
+            
+            switch(x){
+                case 0:
+                    value = "A";
+                    break;
+
+                case 1:
+                    value = "B";
+                    break;
+                    
+                case 2:
+                    value = "C";
+                    break;
+
+                case 3:
+                    value = "D";
+                    break;
+
+                case 4:
+                    value = "E";
+                    break;
+
+                case 5:
+                    value = "F";
+                    break;
+
+                case 6:
+                    value = "G";
+                    break;
+
+                case 7:
+                    value = "H";
+                    break;
+
+                case 8:
+                    value = "I";
+                    break;
+                    
+                case 9:
+                    value = "J";
+                    break;
+
+            }
+
+            return value;
+
+        }

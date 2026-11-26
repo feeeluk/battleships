@@ -87,90 +87,92 @@
             },
     };
 
+// GAMEWIDE
+
+    export function changeStateOfActiveGame(newState){
+
+        appState.activeGame = newState;
+
+    }
+
+    export function changeStateOfPlayerTurn(newState){
+
+        gameState.currentTurn = newState;
+
+    }
+
 // INITIALISATION
 
     // GRIDS
+    function createEmptyGrid(){
 
-        function createEmptyGrid(){
+        const grid = [];
 
-            const grid = [];
-
-            for(let row = 0; row < 10; row++)
-            {
-                grid[row] = [];
-                    for(let column = 0; column < 10; column++)
-                    {
-                        grid[row][column] = null;
-                    }
-            }
-
-            return grid;
+        for(let row = 0; row < 10; row++)
+        {
+            grid[row] = [];
+                for(let column = 0; column < 10; column++)
+                {
+                    grid[row][column] = null;
+                }
         }
 
-        export function initialiseGrids(){
-            
-            gameState.user.homeGrid = createEmptyGrid();
-            gameState.user.targetGrid = createEmptyGrid();
-            gameState.computer.homeGrid = createEmptyGrid();
-            gameState.computer.targetGrid = createEmptyGrid();
-        }
+        return grid;
+    }
+
+    export function initialiseGrids(){
+        
+        gameState.user.homeGrid = createEmptyGrid();
+        gameState.user.targetGrid = createEmptyGrid();
+        gameState.computer.homeGrid = createEmptyGrid();
+        gameState.computer.targetGrid = createEmptyGrid();
+    }
 
     // FLEET
+    function createShip(id, name, length) {
 
-        function createShip(id, name, length) {
+        const ship = {
+            id,
+            name,
+            length,
+            x: null,
+            y: null,
+            orientation: null,
+            sections: [],
+            sectionCoordinates: []
+        };
 
-            const ship = {
-                id,
-                name,
-                length,
+        for (let i = 0; i < length; i++)
+        {
+            ship.sections.push({
+                hit: false
+            });
+
+            ship.sectionCoordinates.push({
                 x: null,
-                y: null,
-                orientation: null,
-                sections: []
-            };
-
-            for (let i = 0; i < length; i++)
-            {
-                ship.sections.push({
-                    hit: false
-                });
-            }
-
-            return ship;
+                y: null
+            });
         }
 
-        function createFleet() {
+        return ship;
+    }
 
-            return [
-                createShip(1, 'Carrier', 5),
-                createShip(2, 'Battleship', 4),
-                createShip(3, 'Destroyer', 3),
-                createShip(4, 'Cruiser', 3),
-                createShip(5, 'Patrol Boat', 2)
-            ];
-        }
+    function createFleet() {
 
-        export function initialiseFleet(){
-            gameState.user.fleet = createFleet();
-            gameState.computer.fleet = createFleet();
-        }
+        return {
+            carrier: createShip(1, 'carrier', 5),
+            battleship: createShip(2, 'battleship', 4),
+            destroyer: createShip(3, 'destroyer', 3),
+            cruiser: createShip(4, 'cruiser', 3),
+            patrolBoat: createShip(5, 'patrolBoat', 2)
+        };
+    }
 
-        // FUNCTIONS
+    export function initialiseFleet(){
+        gameState.user.fleet = createFleet();
+        gameState.computer.fleet = createFleet();
+    }
 
-            // GAMEWIDE
-
-            export function changeStateOfActiveGame(newState){
-
-                appState.activeGame = newState;
-
-            }
-
-            export function changeStateOfPlayerTurn(newState){
-
-                gameState.currentTurn = newState;
-
-            }
-
-            // SETUP
+// SETUP
 
             
