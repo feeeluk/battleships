@@ -3,13 +3,12 @@
 // IMPORT FROM FLOW
     import * as flow from './flow.js'
 
-//  assign variables
 
-    // Initilisation
+// INITILIZATION
     
-        const initialisationStartGameButton = document.getElementById("initialisationStartGameButton");
+    const initialisationStartGameButton = document.getElementById("initialisationStartGameButton");
 
-    // Setup
+// SETUP
 
         // const setupCarrierName = document.getElementById("setup_carrier_name");
         // const setupCarrierXCord = document.getElementById("setup_carrier_x");
@@ -46,31 +45,7 @@
         // const setupPatrolBoatEdit = document.getElementById("setup_patrolBoat_edit");
         // const setupPatrolBoatPlace = document.getElementById("setup_patrolBoat_place");
 
-        // place fleet button
-
-    
-
-//  assign inputs to variables
-
-    // INITIALISATION
-
-        
-
-    // SETUP
-        
-        // place Ship button
-        
-
-
-        // edit Ship button
-
-        
-    
-        // place Ship
-
-
-    // ACTIVE PLAY
-        
+    // place fleet button      
 
 // event listeners
 
@@ -80,6 +55,7 @@
 
     }
 
+    //  INPUT
     export function addSetupInputEventListener(ship, inputName, elementId, callback1, callback2){
 
         // store the input location as a variable
@@ -95,6 +71,7 @@
 
     }
 
+    // BUTTON
     export function addSetupButtonEventListener(ship, elementId, callback){
 
         // store the button location as a variable
@@ -103,7 +80,7 @@
         // if buttonElement is a valid element in the DOM, when it is clicked, fire the callback function
         if(buttonElement){
             buttonElement.addEventListener("click", () => {
-                callback();
+                callback(ship);
             });
         }
 

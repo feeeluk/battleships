@@ -72,8 +72,8 @@
         controllers.addSetupInputEventListener("carrier", "x", "setup_carrier_x", updateShipPlacementDataWithInputValue, checkAndEnablePlaceButton);
         controllers.addSetupInputEventListener("carrier", "y", "setup_carrier_y", updateShipPlacementDataWithInputValue, checkAndEnablePlaceButton);
         controllers.addSetupInputEventListener("carrier", "orientation", "setup_carrier_orientation", updateShipPlacementDataWithInputValue, checkAndEnablePlaceButton);
-        controllers.addSetupButtonEventListener("carrier", "setup_carrier_edit", editShipPlacementButton);
-        controllers.addSetupButtonEventListener("carrier", "setup_carrier_place", shipPlacementButton);
+        controllers.addSetupButtonEventListener("carrier", "setup_carrier_edit", editPlacedShipButton);
+        controllers.addSetupButtonEventListener("carrier", "setup_carrier_place", placeShipButton);
         
         controllers.addSetupInputEventListener("battleship", "x", "setup_battleship_x", updateShipPlacementDataWithInputValue);
         controllers.addSetupInputEventListener("battleship", "y", "setup_battleship_y", updateShipPlacementDataWithInputValue);
@@ -118,14 +118,35 @@
                 shipData.orientation.value !== ""
             )
             {
-                ui.enablePlaceButton(ship);
+                ui.toggleEnablePlaceShipButton(ship);
             }
     }
 
-    function editShipPlacementButton(){
-        console.log("edit button clicked");
+    function editPlacedShipButton(ship){
+        // show something in the console - NEEDS TO BE MOVED INTO UI
+        console.log(ship + ": 'Edit Placed Ship' button clicked");
+
+        // enable 'Place Ship' button
+        ui.toggleEnablePlaceShipButton(ship);
+
+        // disable 'Edit' button
+        ui.toggleEnableEditPlacedShipButton(ship);
+
+        // remove gameState object's coordinates
     }
 
-    function shipPlacementButton(){
-        console.log("place button clicked");
+    function placeShipButton(ship){
+        // show something in the console - NEEDS TO BE MOVED INTO UI
+        console.log(ship + ": 'Place Ship' button clicked");
+
+        // disable 'Place Ship' button
+        ui.toggleEnablePlaceShipButton(ship);
+        
+        // enable 'Edit' button
+        ui.toggleEnableEditPlacedShipButton(ship);
+
+        // change gameState object's coordinates
+
+        // remove coordinates from SshipPlacementData object
+
     }

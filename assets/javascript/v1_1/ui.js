@@ -33,11 +33,18 @@
 
     // SETUP
 
-    export function enablePlaceButton(ship){
+    export function toggleEnableEditPlacedShipButton(ship){
+
+        const buttonId = "setup_" + ship + "_edit";
+        const placeButton = document.getElementById(buttonId);
+
+        placeButton.classList.toggle("disabled");
+    }
     
+    export function toggleEnablePlaceShipButton(ship){
+
         const buttonId = "setup_" + ship + "_place";
         const placeButton = document.getElementById(buttonId);
 
-        placeButton.classList.remove("disabled");
-    
+        placeButton.classList.toggle("disabled");
     }
