@@ -2,8 +2,10 @@
     // Holds raw variables (player stats, scores, current phase string)
     // It has zero knowledge of HTML elements and zero knowledge of math rules.
     // It only updates and returns data.
+//////////////////////////////////
 
 // OBJECTS
+//////////////////////////////////
     
     // Data related to the state of the Application
     export let appState = {
@@ -30,7 +32,7 @@
     };
 
     // Data for placing the Fleet in the Setup state
-    export let shipPlacementData = {
+    export let shipPlacement = {
                 carrier:{
                 name: document.getElementById("setup_carrier_name"),
                 x: document.getElementById("setup_carrier_x"),
@@ -40,6 +42,7 @@
                 placeButton: document.getElementById("setup_carrier_place"),
                 length: 5,
                 segments: [],
+                segmentCoordinates: [],
             },
     
             battleship:{
@@ -51,6 +54,7 @@
                 placeButton: document.getElementById("setup_battleship_place"),
                 length: 4,
                 segments: [],
+                segmentCoordinates: [],
             },
     
             destroyer:{
@@ -62,6 +66,7 @@
                 placeButton: document.getElementById("setup_destroyer_place"),
                 length: 3,
                 segments: [],
+                segmentCoordinates: [],
             },
     
             cruiser:{
@@ -73,6 +78,7 @@
                 placeButton: document.getElementById("setup_cruiser_place"),
                 length: 3,
                 segments: [],
+                segmentCoordinates: [],
             },
     
             patrolBoat:{
@@ -84,10 +90,13 @@
                 placeButton: document.getElementById("setup_patrolBoat_place"),
                 length: 2,
                 segments: [],
+                segmentCoordinates: [],
             },
     };
 
+
 // GAMEWIDE
+//////////////////////////////////
 
     export function changeStateOfActiveGame(newState){
 
@@ -101,7 +110,10 @@
 
     }
 
+
+
 // INITIALISATION
+//////////////////////////////////
 
     // GRIDS
     function createEmptyGrid(){
@@ -173,6 +185,31 @@
         gameState.computer.fleet = createFleet();
     }
 
+
 // SETUP
+//////////////////////////////////
+
+    export function updateShipPlacementWithInputValue(ship, inputName, inputValue, dataType){
+
+        if(dataType == "number")
+        {
+            inputValue = Number(inputValue);
+        }
+
+        shipPlacement[ship][inputName] = inputValue;
+
+    }
+
+    export function removeShipPlacementDetails(ship, property){
+        
+        shipPlacement[ship][property] = null;
+
+    }
+
+    export function editGameStateShipDetails(ship, property, newValue){
+        
+        gameState.user.fleet[ship][property] = newValue;
+
+    }
 
             
