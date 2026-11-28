@@ -4,6 +4,7 @@
     // It doesn't directly ACTION anything, instead it calls other functions that DO
 //////////////////////////////////
 
+
 // IMPORT
 //////////////////////////////////
 
@@ -11,6 +12,7 @@
     import * as state from './state.js';
     import * as logic from './logic.js';
     import * as ui from './ui.js';
+
 
 // INITIALISATION
 //////////////////////////////////
@@ -63,10 +65,11 @@
 
     }
 
+
 // SETUP
 //////////////////////////////////
 
-    // add event listeners for the 'Setup' UI layer
+    // Add event listeners for the 'Setup' UI layer
     function addSetupEventListeners(){
 
         controllers.addSetupInputEventListener("carrier", "x", "setup_carrier_x", "number", state.updateShipPlacementWithInputValue, checkAndEnablePlaceButton);
@@ -75,33 +78,33 @@
         controllers.addSetupButtonEventListener("carrier", "setup_carrier_edit", editPlacedShip);
         controllers.addSetupButtonEventListener("carrier", "setup_carrier_place", placeShip);
         
-        controllers.addSetupInputEventListener("battleship", "x", "setup_battleship_x", "number", state.updateShipPlacementWithInputValue);
-        controllers.addSetupInputEventListener("battleship", "y", "setup_battleship_y", "number", state.updateShipPlacementWithInputValue);
-        controllers.addSetupInputEventListener("battleship", "orientation", "setup_battleship_orientation", "string", state.updateShipPlacementWithInputValue);
-        controllers.addSetupInputEventListener("battleship", "setup_battleship_edit", editPlacedShip);
-        controllers.addSetupInputEventListener("battleship", "setup_battleship_place", placeShip);
+        controllers.addSetupInputEventListener("battleship", "x", "setup_battleship_x", "number", state.updateShipPlacementWithInputValue, checkAndEnablePlaceButton);
+        controllers.addSetupInputEventListener("battleship", "y", "setup_battleship_y", "number", state.updateShipPlacementWithInputValue, checkAndEnablePlaceButton);
+        controllers.addSetupInputEventListener("battleship", "orientation", "setup_battleship_orientation", "string", state.updateShipPlacementWithInputValue, checkAndEnablePlaceButton);
+        controllers.addSetupButtonEventListener("battleship", "setup_battleship_edit", editPlacedShip);
+        controllers.addSetupButtonEventListener("battleship", "setup_battleship_place", placeShip);
         
-        controllers.addSetupInputEventListener("destroyer", "x", "setup_destroyer_x", "number", state.updateShipPlacementWithInputValue);
-        controllers.addSetupInputEventListener("destroyer", "y", "setup_destroyer_y", "number", state.updateShipPlacementWithInputValue);
-        controllers.addSetupInputEventListener("destroyer", "orientation", "setup_destroyer_orientation", "string", state.updateShipPlacementWithInputValue);
-        controllers.addSetupInputEventListener("destroyer", "setup_destroyer_edit", editPlacedShip);
-        controllers.addSetupInputEventListener("destroyer", "setup_destroyer_place", placeShip);
+        controllers.addSetupInputEventListener("destroyer", "x", "setup_destroyer_x", "number", state.updateShipPlacementWithInputValue, checkAndEnablePlaceButton);
+        controllers.addSetupInputEventListener("destroyer", "y", "setup_destroyer_y", "number", state.updateShipPlacementWithInputValue, checkAndEnablePlaceButton);
+        controllers.addSetupInputEventListener("destroyer", "orientation", "setup_destroyer_orientation", "string", state.updateShipPlacementWithInputValue, checkAndEnablePlaceButton);
+        controllers.addSetupButtonEventListener("destroyer", "setup_destroyer_edit", editPlacedShip);
+        controllers.addSetupButtonEventListener("destroyer", "setup_destroyer_place", placeShip);
         
-        controllers.addSetupInputEventListener("cruiser", "x", "setup_cruiser_x", "number", state.updateShipPlacementWithInputValue);
-        controllers.addSetupInputEventListener("cruiser", "y", "setup_cruiser_y", "number", state.updateShipPlacementWithInputValue);
-        controllers.addSetupInputEventListener("cruiser", "orientation", "setup_cruiser_orientation", "string", state.updateShipPlacementWithInputValue);
-        controllers.addSetupInputEventListener("cruiser", "setup_cruiser_edit", editPlacedShip);
-        controllers.addSetupInputEventListener("cruiser", "setup_cruiser_place", placeShip);
+        controllers.addSetupInputEventListener("cruiser", "x", "setup_cruiser_x", "number", state.updateShipPlacementWithInputValue, checkAndEnablePlaceButton);
+        controllers.addSetupInputEventListener("cruiser", "y", "setup_cruiser_y", "number", state.updateShipPlacementWithInputValue, checkAndEnablePlaceButton);
+        controllers.addSetupInputEventListener("cruiser", "orientation", "setup_cruiser_orientation", "string", state.updateShipPlacementWithInputValue, checkAndEnablePlaceButton);
+        controllers.addSetupButtonEventListener("cruiser", "setup_cruiser_edit", editPlacedShip);
+        controllers.addSetupButtonEventListener("cruiser", "setup_cruiser_place", placeShip);
         
-        controllers.addSetupInputEventListener("patrolboat", "x", "setup_patrolboat_x", "number", state.updateShipPlacementWithInputValue);
-        controllers.addSetupInputEventListener("patrolboat", "y", "setup_patrolboat_y", "number", state.updateShipPlacementWithInputValue);
-        controllers.addSetupInputEventListener("patrolboat", "orientation", "setup_patrolboat_orientation", "string", state.updateShipPlacementWithInputValue);
-        controllers.addSetupInputEventListener("patrolboat", "setup_patrolboat_edit", editPlacedShip);
-        controllers.addSetupInputEventListener("patrolboat", "setup_patrolboat_place", placeShip);
+        controllers.addSetupInputEventListener("patrolBoat", "x", "setup_patrolBoat_x", "number", state.updateShipPlacementWithInputValue, checkAndEnablePlaceButton);
+        controllers.addSetupInputEventListener("patrolBoat", "y", "setup_patrolBoat_y", "number", state.updateShipPlacementWithInputValue, checkAndEnablePlaceButton);
+        controllers.addSetupInputEventListener("patrolBoat", "orientation", "setup_patrolBoat_orientation", "string", state.updateShipPlacementWithInputValue, checkAndEnablePlaceButton);
+        controllers.addSetupButtonEventListener("patrolBoat", "setup_patrolBoat_edit", editPlacedShip);
+        controllers.addSetupButtonEventListener("patrolBoat", "setup_patrolBoat_place", placeShip);
         
     }
 
-    // enable 'Place Ship' button when all inputs for a Ship have been selected
+    // Enable 'Place Ship' button when all inputs for a Ship have been selected
     function checkAndEnablePlaceButton(ship) {
             
             const shipData = state.shipPlacement[ship];
@@ -116,58 +119,107 @@
             }
     }
 
-    // execute actions when the 'Place Ship' button is clicked 
+    // Execute actions when the 'Place Ship' button is clicked 
     function placeShip(ship){
         
-        // disable 'Place Ship' button
+        // Disable 'Place Ship' button
         ui.toggleEnablePlaceShipButton(ship);
 
-        // disable inputs
-        ui.toggleEnableInputs(ship);
+        // Disable inputs
+        ui.disableInputs(ship);
         
-        // enable 'Edit' button
+        // Enable 'Edit' button
         ui.toggleEnableEditPlacedShipButton(ship);
 
-        // get shipPlacement values
-        let spX = state.shipPlacement[ship].x;
-        let spY = state.shipPlacement[ship].y;
-        let spOrientation = state.shipPlacement[ship].orientation;
+        // Confirm Ship is 'placed'
+        state.confirmShipPlacement(ship);
 
-        // change gameState's coordinates to be the same as shipPlacement's
+        // Get shipPlacement values
+        const spX = state.shipPlacement[ship].x;
+        const spY = state.shipPlacement[ship].y;
+        const spOrientation = state.shipPlacement[ship].orientation;
+        const spPlaced = state.shipPlacement[ship].placed;
+
+        // Change gameState's coordinates to be the same as shipPlacement's
         state.editGameStateShipDetails(ship, "x", spX);
         state.editGameStateShipDetails(ship, "y", spY);
         state.editGameStateShipDetails(ship, "orientation", spOrientation);
 
-        // remove coordinates from shipPlacement
-        state.removeShipPlacementDetails(ship, "x");
-        state.removeShipPlacementDetails(ship, "y");
-        state.removeShipPlacementDetails(ship, "orientation");
+        // Get the gameState values
+        const gsX = state.gameState.user.fleet[ship].x;
+        const gsY = state.gameState.user.fleet[ship].y;
+        const gsOrientation = state.gameState.user.fleet[ship].orientation;
 
-        // get the gameState values
-        let gsX = state.gameState.user.fleet[ship].x;
-        let gsY = state.gameState.user.fleet[ship].y;
-        let gsOrientation = state.gameState.user.fleet[ship].orientation;
-
-        // show the X coordinate as a letter
-        gsX = ui.calculateXCoordinateAsLetter(gsX);
-
-        // show gameState values in the console
+        // Show gameState values in the console
         ui.showInConsole(`${ship}: 'Place Ship' button clicked\n` +
             `Grid coordinates:\n`+
-            `X: ${gsX}\n` +
+            `X: ${ui.calculateXCoordinateAsLetter(gsX)}\n` +
             `Y: ${gsY}\n` +
-            `Orientation: ${gsOrientation}`
+            `Orientation: ${gsOrientation}\n` +
+            `Placed: ${spPlaced}`
         );
+
+        // Calculate Section Coordinates
+        state.calculatePlacedShipSections(ship);
+
+        // Enable next Ship's inputs (unless they have already been placed)
+        let nextShip = logic.whatIsTheNextShip(ship);
+        if(hasNextShipBeenPlaced(nextShip) == false)
+        {
+            ui.enableInputs(nextShip);
+        }
+    }
+
+    // Edit an already placed Ship
+    function editPlacedShip(ship){
+
+        // Remove Ship placement coordinates from gameState
+        state.removeShipPlacementFromGameState(ship, "x", "");
+        state.removeShipPlacementFromGameState(ship, "y", "");
+        state.removeShipPlacementFromGameState(ship, "orientation", null);
+        state.removeShipPlacementFromGameState(ship, "sections", []);
+
+        // Disable 'Edit' button
+        ui.toggleEnableEditPlacedShipButton(ship);
+
+        // Disable next Ship's inputs
+        let nextShip = logic.whatIsTheNextShip(ship);
+        if(hasNextShipBeenPlaced(nextShip) === false)
+        {
+            ui.disableInputs(nextShip);
+        }
+        else
+        {
+            // Do nothing
+        }
+
+        // Enable current inputs
+        ui.enableInputs(ship);
+
+        // Cancel Ship is 'placed'
+        state.cancelShipPlacement(ship);
 
     }
 
-    // edit an already placed Ship
-    function editPlacedShip(ship){
+    // Check if the next Ship has already been placed
+    function hasNextShipBeenPlaced(nextShip){
 
-        // enable 'Place Ship' button
-        ui.toggleEnablePlaceShipButton(ship);
+        let placed;
 
-        // disable 'Edit' button
-        ui.toggleEnableEditPlacedShipButton(ship);
+        if(nextShip === "none")
+        {
+            placed = null;
+        }
 
+        else if(state.shipPlacement[nextShip].placed)
+        {
+            placed = true;
+        }
+        
+        else
+        {
+            placed = false;
+        }
+
+        return placed;
     }

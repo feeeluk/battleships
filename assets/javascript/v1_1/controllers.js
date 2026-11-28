@@ -1,7 +1,10 @@
 // CONTROLLERS - Player inputs and actions
 //////////////////////////////////
 
-// IMPORT FROM FLOW
+
+// IMPORT
+//////////////////////////////////
+
     import * as flow from './flow.js'
 
 
@@ -16,10 +19,11 @@
 
     }
 
+    
 // SETUP
 //////////////////////////////////
 
-    //  INPUTS
+    //  Inputs
     export function addSetupInputEventListener(ship, inputName, elementId, dataType, callback1, callback2){
 
         // store the input location as a variable
@@ -35,7 +39,7 @@
 
     }
 
-    // BUTTONS
+    // Buttons
     export function addSetupButtonEventListener(ship, elementId, callback){
 
         // store the button location as a variable

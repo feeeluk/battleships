@@ -3,3 +3,35 @@
     // Zero DOM, zero state mutation
     // It calculates outcomes (e.g., did the player win?, what is the score?)
 //////////////////////////////////
+
+// SETUP
+
+    export function whatIsTheNextShip(currentShip){
+        
+        let nextShip = "";
+        
+        switch(currentShip){
+            case "carrier":
+                nextShip = "battleship"
+                break;
+            
+            case "battleship":
+                nextShip = "destroyer"
+                break;
+
+            case "destroyer":
+                nextShip = "cruiser"
+                break;
+            
+            case "cruiser":
+                nextShip = "patrolBoat"
+                break;
+            
+            case "patrolBoat":
+                nextShip = "none"
+                break;
+            
+        }
+
+        return nextShip;
+    }

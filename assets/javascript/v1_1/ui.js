@@ -5,6 +5,7 @@
     // It takes data passed to it and displays it
 //////////////////////////////////
 
+
 // SITEWIDE
 //////////////////////////////////
     
@@ -39,6 +40,7 @@
         console.log(information);
     }
 
+
 // SETUP
 //////////////////////////////////
 
@@ -58,27 +60,51 @@
         placeButton.classList.toggle("disabled");
     }
 
-    export function toggleEnableInputs(ship){
+    export function enableInputs(ship){
 
         // name
         const nameId = "setup_" + ship + "_name";
         const nameInput = document.getElementById(nameId);
-        nameInput.classList.toggle("disabled");
+        nameInput.classList.remove("disabled");
 
         // X coordinate
         const xId = "setup_" + ship + "_x";
         const xInput = document.getElementById(xId);
-        xInput.classList.toggle("disabled");
+        xInput.classList.remove("disabled");
 
         // Y coordinate
         const yId = "setup_" + ship + "_y";
         const yInput = document.getElementById(yId);
-        yInput.classList.toggle("disabled");
+        yInput.classList.remove("disabled");
 
         // Orientation
         const orientationId = "setup_" + ship + "_orientation";
         const orientationInput = document.getElementById(orientationId);
-        orientationInput.classList.toggle("disabled");
+        orientationInput.classList.remove("disabled");
+
+    }
+
+    export function disableInputs(ship){
+
+        // name
+        const nameId = "setup_" + ship + "_name";
+        const nameInput = document.getElementById(nameId);
+        nameInput.classList.add("disabled");
+
+        // X coordinate
+        const xId = "setup_" + ship + "_x";
+        const xInput = document.getElementById(xId);
+        xInput.classList.add("disabled");
+
+        // Y coordinate
+        const yId = "setup_" + ship + "_y";
+        const yInput = document.getElementById(yId);
+        yInput.classList.add("disabled");
+
+        // Orientation
+        const orientationId = "setup_" + ship + "_orientation";
+        const orientationInput = document.getElementById(orientationId);
+        orientationInput.classList.add("disabled");
 
     }
 

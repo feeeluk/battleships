@@ -4,6 +4,7 @@
     // It only updates and returns data.
 //////////////////////////////////
 
+
 // OBJECTS
 //////////////////////////////////
     
@@ -41,8 +42,8 @@
                 editButton: document.getElementById("setup_carrier_edit"),
                 placeButton: document.getElementById("setup_carrier_place"),
                 length: 5,
-                segments: [],
-                segmentCoordinates: [],
+                sections: [],
+                placed: false,
             },
     
             battleship:{
@@ -53,8 +54,8 @@
                 editButton: document.getElementById("setup_battleship_edit"),
                 placeButton: document.getElementById("setup_battleship_place"),
                 length: 4,
-                segments: [],
-                segmentCoordinates: [],
+                sections: [],
+                placed: false,
             },
     
             destroyer:{
@@ -65,8 +66,8 @@
                 editButton: document.getElementById("setup_destroyer_edit"),
                 placeButton: document.getElementById("setup_destroyer_place"),
                 length: 3,
-                segments: [],
-                segmentCoordinates: [],
+                sections: [],
+                placed: false,
             },
     
             cruiser:{
@@ -77,8 +78,8 @@
                 editButton: document.getElementById("setup_cruiser_edit"),
                 placeButton: document.getElementById("setup_cruiser_place"),
                 length: 3,
-                segments: [],
-                segmentCoordinates: [],
+                sections: [],
+                placed: false,
             },
     
             patrolBoat:{
@@ -89,8 +90,8 @@
                 editButton: document.getElementById("setup_patrolBoat_edit"),
                 placeButton: document.getElementById("setup_patrolBoat_place"),
                 length: 2,
-                segments: [],
-                segmentCoordinates: [],
+                sections: [],
+                placed: false,
             },
     };
 
@@ -111,11 +112,10 @@
     }
 
 
-
 // INITIALISATION
 //////////////////////////////////
 
-    // GRIDS
+    // Grids
     function createEmptyGrid(){
 
         const grid = [];
@@ -140,7 +140,7 @@
         gameState.computer.targetGrid = createEmptyGrid();
     }
 
-    // FLEET
+    // Fleet
     function createShip(id, name, length) {
 
         const ship = {
@@ -151,19 +151,17 @@
             y: null,
             orientation: null,
             sections: [],
-            sectionCoordinates: []
+
         };
 
         for (let i = 0; i < length; i++)
         {
             ship.sections.push({
-                hit: false
+                hit: false,
+                x: null,
+                y: null,
             });
 
-            ship.sectionCoordinates.push({
-                x: null,
-                y: null
-            });
         }
 
         return ship;
@@ -200,9 +198,9 @@
 
     }
 
-    export function removeShipPlacementDetails(ship, property){
+    export function removeShipPlacementFromGameState(ship, property, value){
         
-        shipPlacement[ship][property] = null;
+        gameState.user.fleet[ship][property] = value;
 
     }
 
@@ -211,5 +209,48 @@
         gameState.user.fleet[ship][property] = newValue;
 
     }
+    
+    export function calculatePlacedShipSections(ship){
 
+        // for loop based on length of ship
+        for(let i = 0; i < gameState.user.fleet[ship].length; i++){
             
+            if(gameState.user.fleet[ship].orientation === "horizontal")
+            {
+                gameState.user.fleet[ship].sections[i] = {
+                    hit: false,
+                    x : gameState.user.fleet[ship].x + i,
+                    y : gameState.user.fleet[ship].y,
+                };
+
+                console.log(`${ship} section #${i + 1}: X:${gameState.user.fleet[ship].x +i}, Y:${gameState.user.fleet[ship].y}`);
+            }
+
+            else if(gameState.user.fleet[ship].orientation === "vertical")
+            {
+                gameState.user.fleet[ship].sections[i] = {
+                    hit: false,
+                    x : gameState.user.fleet[ship].x,
+                    y : gameState.user.fleet[ship].y + i,
+                };
+
+                console.log(`${ship} section #${i + 1}: X:${gameState.user.fleet[ship].x}), Y:${gameState.user.fleet[ship].y +i})`);
+            }
+
+        }
+        
+        // console.log(gameState.user.fleet[ship].sections);
+
+    }
+
+    export function confirmShipPlacement(ship){
+
+        shipPlacement[ship].placed = true;
+
+    }
+
+    export function cancelShipPlacement(ship){
+
+        shipPlacement[ship].placed = false;
+        
+    }
