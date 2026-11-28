@@ -6,6 +6,7 @@
 
 // SETUP
 
+    // Given the name of the current Ship, what is the name of the next Ship in the sequence?
     export function whatIsTheNextShip(currentShip){
         
         let nextShip = "";

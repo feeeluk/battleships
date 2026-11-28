@@ -13,6 +13,7 @@
     
     const initialisationStartGameButton = document.getElementById("initialisationStartGameButton");
 
+    // Add event listener to the 'start game' button
     export function addStartGameListener(){
         
         initialisationStartGameButton.addEventListener('click', flow.startGame);
@@ -23,7 +24,7 @@
 // SETUP
 //////////////////////////////////
 
-    //  Inputs
+    //  Event listener wrapper for inputs
     export function addSetupInputEventListener(ship, inputName, elementId, dataType, callback1, callback2){
 
         // store the input location as a variable

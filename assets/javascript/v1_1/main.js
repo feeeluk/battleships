@@ -10,4 +10,6 @@
 
 // EXECUTION
 //////////////////////////////////
+
+    // Start the game by calling a function within the main 'flow.js' file
     initialiseApp();

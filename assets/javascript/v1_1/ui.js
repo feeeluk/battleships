@@ -9,6 +9,7 @@
 // SITEWIDE
 //////////////////////////////////
     
+    // Show the UI layer
     export function showLayer(layerName) {
 
         // Get all elements with the class 'layer' and hide them
@@ -36,6 +37,7 @@
 
     }
 
+    // Display information in the console window
     export function showInConsole(information){
         console.log(information);
     }
@@ -43,15 +45,8 @@
 
 // SETUP
 //////////////////////////////////
-
-    export function toggleEnableEditPlacedShipButton(ship){
-
-        const buttonId = "setup_" + ship + "_edit";
-        const placeButton = document.getElementById(buttonId);
-
-        placeButton.classList.toggle("disabled");
-    }
     
+    // Toggle the 'Place Ship' button between enabled / disabled
     export function toggleEnablePlaceShipButton(ship){
 
         const buttonId = "setup_" + ship + "_place";
@@ -59,7 +54,17 @@
 
         placeButton.classList.toggle("disabled");
     }
+    
+    // Toggle the 'Edit' button between enabled / disabled (only for Ships that have been placed)
+    export function toggleEnableEditPlacedShipButton(ship){
 
+        const buttonId = "setup_" + ship + "_edit";
+        const placeButton = document.getElementById(buttonId);
+
+        placeButton.classList.toggle("disabled");
+    }
+
+    // Enable all of the inputs for a Ship
     export function enableInputs(ship){
 
         // name
@@ -84,6 +89,7 @@
 
     }
 
+    // Disable all of the inputs for a Ship
     export function disableInputs(ship){
 
         // name
@@ -108,6 +114,7 @@
 
     }
 
+    // Show the X coordinate as a letter not a number
     export function calculateXCoordinateAsLetter(x){
     
         let value;

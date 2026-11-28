@@ -99,12 +99,14 @@
 // GAMEWIDE
 //////////////////////////////////
 
+    // Change the 'activeState' state of the game 
     export function changeStateOfActiveGame(newState){
 
         appState.activeGame = newState;
 
     }
 
+    // Change which player's turn it is
     export function changeStateOfPlayerTurn(newState){
 
         gameState.currentTurn = newState;
@@ -116,78 +118,88 @@
 //////////////////////////////////
 
     // Grids
-    function createEmptyGrid(){
+    // ------------------
+    
+        // Create an empty Grid that can be reused
+        function createEmptyGrid(){
 
-        const grid = [];
+            const grid = [];
 
-        for(let row = 0; row < 10; row++)
-        {
-            grid[row] = [];
-                for(let column = 0; column < 10; column++)
-                {
-                    grid[row][column] = null;
-                }
+            for(let row = 0; row < 10; row++)
+            {
+                grid[row] = [];
+                    for(let column = 0; column < 10; column++)
+                    {
+                        grid[row][column] = null;
+                    }
+            }
+
+            return grid;
         }
 
-        return grid;
-    }
-
-    export function initialiseGrids(){
-        
-        gameState.user.homeGrid = createEmptyGrid();
-        gameState.user.targetGrid = createEmptyGrid();
-        gameState.computer.homeGrid = createEmptyGrid();
-        gameState.computer.targetGrid = createEmptyGrid();
-    }
+        // Create the 4 Grids used in the game
+        export function initialiseGrids(){
+            
+            gameState.user.homeGrid = createEmptyGrid();
+            gameState.user.targetGrid = createEmptyGrid();
+            gameState.computer.homeGrid = createEmptyGrid();
+            gameState.computer.targetGrid = createEmptyGrid();
+        }
 
     // Fleet
-    function createShip(id, name, length) {
+    // ------------------
+    
+        // Create an empty Ship that can be reused
+        function createShip(id, name, length) {
 
-        const ship = {
-            id,
-            name,
-            length,
-            x: null,
-            y: null,
-            orientation: null,
-            sections: [],
-
-        };
-
-        for (let i = 0; i < length; i++)
-        {
-            ship.sections.push({
-                hit: false,
+            const ship = {
+                id,
+                name,
+                length,
                 x: null,
                 y: null,
-            });
+                orientation: null,
+                sections: [],
 
+            };
+
+            for (let i = 0; i < length; i++)
+            {
+                ship.sections.push({
+                    hit: false,
+                    x: null,
+                    y: null,
+                });
+
+            }
+
+            return ship;
         }
 
-        return ship;
-    }
+        // Create a fleet of 5 Ships that can reused
+        function createFleet() {
 
-    function createFleet() {
+            return {
+                carrier: createShip(1, 'carrier', 5),
+                battleship: createShip(2, 'battleship', 4),
+                destroyer: createShip(3, 'destroyer', 3),
+                cruiser: createShip(4, 'cruiser', 3),
+                patrolBoat: createShip(5, 'patrolBoat', 2)
+            };
+        }
 
-        return {
-            carrier: createShip(1, 'carrier', 5),
-            battleship: createShip(2, 'battleship', 4),
-            destroyer: createShip(3, 'destroyer', 3),
-            cruiser: createShip(4, 'cruiser', 3),
-            patrolBoat: createShip(5, 'patrolBoat', 2)
-        };
-    }
-
-    export function initialiseFleet(){
-        gameState.user.fleet = createFleet();
-        gameState.computer.fleet = createFleet();
-    }
+        // Create the 2 Fleets used in the game
+        export function initialiseFleet(){
+            gameState.user.fleet = createFleet();
+            gameState.computer.fleet = createFleet();
+        }
 
 
 // SETUP
 //////////////////////////////////
 
-    export function updateShipPlacementWithInputValue(ship, inputName, inputValue, dataType){
+    // Get the values from the inputs and store them in the 'shipPlacement' object
+    export function updateShipPlacementDetailsWithInputValue(ship, inputName, inputValue, dataType){
 
         if(dataType == "number")
         {
@@ -198,18 +210,26 @@
 
     }
 
-    export function removeShipPlacementFromGameState(ship, property, value){
+    // Update the gameState object with Ship placement details 
+    export function updateGameStateShipPlacementDetails(ship, x, y, o){
         
-        gameState.user.fleet[ship][property] = value;
+        gameState.user.fleet[ship].x = x;
+        gameState.user.fleet[ship].y = y;
+        gameState.user.fleet[ship].orientation = o;
 
     }
 
-    export function editGameStateShipDetails(ship, property, newValue){
+    // Remove placement details for a Ship from the 'gameState' object
+    export function removeGameStateShipPlacementDetails(ship){
         
-        gameState.user.fleet[ship][property] = newValue;
+        gameState.user.fleet[ship].x = "";
+        gameState.user.fleet[ship].y = "";
+        gameState.user.fleet[ship].orientation = null;
+        gameState.user.fleet[ship].sections = [];
 
     }
     
+    // Calculate the grid coordinates for the different sections of a Ship and store them within the gameState object as an array of objects
     export function calculatePlacedShipSections(ship){
 
         // for loop based on length of ship
@@ -243,12 +263,14 @@
 
     }
 
+    // Mark the relevant Ship's 'placed' property in 'shipPlacement' as 'true'
     export function confirmShipPlacement(ship){
 
         shipPlacement[ship].placed = true;
 
     }
 
+    // Mark the relevant Ship's 'placed' property in 'shipPlacement' as 'false'
     export function cancelShipPlacement(ship){
 
         shipPlacement[ship].placed = false;
