@@ -237,8 +237,8 @@
     // Remove placement details for a Ship from the 'gameState' object
     export function removeGameStateShipPlacementDetails(ship){
         
-        gameState.user.fleet[ship].x = "";
-        gameState.user.fleet[ship].y = "";
+        gameState.user.fleet[ship].x = null;
+        gameState.user.fleet[ship].y = null;
         gameState.user.fleet[ship].orientation = null;
         gameState.user.fleet[ship].sections = [];
 
