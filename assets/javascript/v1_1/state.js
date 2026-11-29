@@ -34,82 +34,97 @@
 
     // Data for placing the Fleet in the Setup state
     export let shipPlacement = {
-                carrier:{
-                name: document.getElementById("setup_carrier_name"),
-                x: document.getElementById("setup_carrier_x"),
-                y: document.getElementById("setup_carrier_y"),
-                orientation: document.getElementById("setup_carrier_orientation"),
-                editButton: document.getElementById("setup_carrier_edit"),
-                placeButton: document.getElementById("setup_carrier_place"),
-                length: 5,
-                sections: [],
-                placed: false,
-            },
+
+            carrier:    {
+                            name: document.getElementById("setup_carrier_name"),
+                            x: document.getElementById("setup_carrier_x"),
+                            y: document.getElementById("setup_carrier_y"),
+                            orientation: document.getElementById("setup_carrier_orientation"),
+                            editButton: document.getElementById("setup_carrier_edit"),
+                            placeButton: document.getElementById("setup_carrier_place"),
+                            length: 5,
+                            sections: [],
+                            placed: false,
+                        },
     
-            battleship:{
-                name: document.getElementById("setup_battleship_name"),
-                x: document.getElementById("setup_battleship_x"),
-                y: document.getElementById("setup_battleship_y"),
-                orientation: document.getElementById("setup_battleship_orientation"),
-                editButton: document.getElementById("setup_battleship_edit"),
-                placeButton: document.getElementById("setup_battleship_place"),
-                length: 4,
-                sections: [],
-                placed: false,
-            },
+            battleship: {
+                            name: document.getElementById("setup_battleship_name"),
+                            x: document.getElementById("setup_battleship_x"),
+                            y: document.getElementById("setup_battleship_y"),
+                            orientation: document.getElementById("setup_battleship_orientation"),
+                            editButton: document.getElementById("setup_battleship_edit"),
+                            placeButton: document.getElementById("setup_battleship_place"),
+                            length: 4,
+                            sections: [],
+                            placed: false,
+                        },
     
-            destroyer:{
-                name: document.getElementById("setup_destroyer_name"),
-                x: document.getElementById("setup_destroyer_x"),
-                y: document.getElementById("setup_destroyer_y"),
-                orientation: document.getElementById("setup_destroyer_orientation"),
-                editButton: document.getElementById("setup_destroyer_edit"),
-                placeButton: document.getElementById("setup_destroyer_place"),
-                length: 3,
-                sections: [],
-                placed: false,
-            },
+            destroyer:  {
+                            name: document.getElementById("setup_destroyer_name"),
+                            x: document.getElementById("setup_destroyer_x"),
+                            y: document.getElementById("setup_destroyer_y"),
+                            orientation: document.getElementById("setup_destroyer_orientation"),
+                            editButton: document.getElementById("setup_destroyer_edit"),
+                            placeButton: document.getElementById("setup_destroyer_place"),
+                            length: 3,
+                            sections: [],
+                            placed: false,
+                        },
     
-            cruiser:{
-                name: document.getElementById("setup_cruiser_name"),
-                x: document.getElementById("setup_cruiser_x"),
-                y: document.getElementById("setup_cruiser_y"),
-                orientation: document.getElementById("setup_cruiser_orientation"),
-                editButton: document.getElementById("setup_cruiser_edit"),
-                placeButton: document.getElementById("setup_cruiser_place"),
-                length: 3,
-                sections: [],
-                placed: false,
-            },
+            cruiser:    {
+                            name: document.getElementById("setup_cruiser_name"),
+                            x: document.getElementById("setup_cruiser_x"),
+                            y: document.getElementById("setup_cruiser_y"),
+                            orientation: document.getElementById("setup_cruiser_orientation"),
+                            editButton: document.getElementById("setup_cruiser_edit"),
+                            placeButton: document.getElementById("setup_cruiser_place"),
+                            length: 3,
+                            sections: [],
+                            placed: false,
+                        },
     
-            patrolBoat:{
-                name: document.getElementById("setup_patrolBoat_name"),
-                x: document.getElementById("setup_patrolBoat_x"),
-                y: document.getElementById("setup_patrolBoat_y"),
-                orientation: document.getElementById("setup_patrolBoat_orientation"),
-                editButton: document.getElementById("setup_patrolBoat_edit"),
-                placeButton: document.getElementById("setup_patrolBoat_place"),
-                length: 2,
-                sections: [],
-                placed: false,
-            },
+            patrolBoat: {
+                            name: document.getElementById("setup_patrolBoat_name"),
+                            x: document.getElementById("setup_patrolBoat_x"),
+                            y: document.getElementById("setup_patrolBoat_y"),
+                            orientation: document.getElementById("setup_patrolBoat_orientation"),
+                            editButton: document.getElementById("setup_patrolBoat_edit"),
+                            placeButton: document.getElementById("setup_patrolBoat_place"),
+                            length: 2,
+                            sections: [],
+                            placed: false,
+                        },
     };
 
 
-// GAMEWIDE
+// APPLICATION-WIDE & GAME-WIDE
 //////////////////////////////////
 
-    // Change the 'activeState' state of the game 
-    export function changeStateOfActiveGame(newState){
+    // Change 'activeGame' state of the application to true
+    export function setGameAsActive(){
 
-        appState.activeGame = newState;
+        appState.activeGame = true;
+
+    }
+    
+    // Change 'activeGame' state of the application to false
+    export function setGameAsInactive(){
+
+        appState.activeGame = false;
 
     }
 
-    // Change which player's turn it is
-    export function changeStateOfPlayerTurn(newState){
+    // Set player turn as 'user'
+    export function changeStateOfPlayerTurnToUser(){
 
-        gameState.currentTurn = newState;
+        gameState.currentTurn = "user";
+
+    }
+
+    // Set player turn as 'computer'
+    export function changeStateOfPlayerTurnToComputer(){
+
+        gameState.currentTurn = "computer";
 
     }
 
@@ -243,7 +258,6 @@
                     y : gameState.user.fleet[ship].y,
                 };
 
-                console.log(`${ship} section #${i + 1}: X:${gameState.user.fleet[ship].x +i}, Y:${gameState.user.fleet[ship].y}`);
             }
 
             else if(gameState.user.fleet[ship].orientation === "vertical")
@@ -254,13 +268,10 @@
                     y : gameState.user.fleet[ship].y + i,
                 };
 
-                console.log(`${ship} section #${i + 1}: X:${gameState.user.fleet[ship].x}), Y:${gameState.user.fleet[ship].y +i})`);
             }
 
         }
         
-        // console.log(gameState.user.fleet[ship].sections);
-
     }
 
     // Mark the relevant Ship's 'placed' property in 'shipPlacement' as 'true'

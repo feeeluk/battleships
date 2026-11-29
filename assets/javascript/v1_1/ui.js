@@ -45,23 +45,41 @@
 
 // SETUP
 //////////////////////////////////
-    
-    // Toggle the 'Place Ship' button between enabled / disabled
-    export function toggleEnablePlaceShipButton(ship){
+
+    // Set the 'Place Ship' button as enabled
+    export function enablePlaceShipButton(ship){
 
         const buttonId = "setup_" + ship + "_place";
         const placeButton = document.getElementById(buttonId);
 
-        placeButton.classList.toggle("disabled");
+        placeButton.classList.remove("disabled");
     }
     
-    // Toggle the 'Edit' button between enabled / disabled (only for Ships that have been placed)
-    export function toggleEnableEditPlacedShipButton(ship){
+    // Set the 'Place Ship' button as disabled
+    export function disablePlaceShipButton(ship){
+
+        const buttonId = "setup_" + ship + "_place";
+        const placeButton = document.getElementById(buttonId);
+
+        placeButton.classList.add("disabled");
+    }
+
+    // Set the 'Edit' button as enabled (only for Ships that have been placed)
+    export function enableEditPlacedShipButton(ship){
 
         const buttonId = "setup_" + ship + "_edit";
         const placeButton = document.getElementById(buttonId);
 
-        placeButton.classList.toggle("disabled");
+        placeButton.classList.remove("disabled");
+    }
+
+    // Set the 'Edit' button as disabled (only for Ships that have been placed)
+    export function disableEditPlacedShipButton(ship){
+
+        const buttonId = "setup_" + ship + "_edit";
+        const placeButton = document.getElementById(buttonId);
+
+        placeButton.classList.add("disabled");
     }
 
     // Enable all of the inputs for a Ship
