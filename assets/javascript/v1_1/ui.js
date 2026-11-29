@@ -46,6 +46,14 @@
 // SETUP
 //////////////////////////////////
 
+    // Get input value from input
+    export function getInputValue(elementID){
+
+        let inputValue = document.getElementById(elementID).value;
+        
+        return inputValue;
+    }
+
     // Set the 'Place Ship' button as enabled
     export function enablePlaceShipButton(ship){
 

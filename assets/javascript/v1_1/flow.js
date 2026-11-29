@@ -52,6 +52,11 @@
             // Change 'turn' to User's turn
             state.changeStateOfPlayerTurnToUser();
 
+        // Edit shipPlacement object
+
+            // Initialise representation of Fleet
+            state.initialisePlacementDetailsForFleet();
+
         // Add event listeners to the Setup UI
         addSetupEventListeners();            
 
@@ -64,33 +69,33 @@
     // Add event listeners for the 'Setup' UI layer
     function addSetupEventListeners(){
 
-        controllers.addSetupInputEventListener("carrier", "x", "setup_carrier_x", "number", state.updateShipPlacementDetailsWithInputValue, checkInputsAndEnablePlaceButton);
-        controllers.addSetupInputEventListener("carrier", "y", "setup_carrier_y", "number", state.updateShipPlacementDetailsWithInputValue, checkInputsAndEnablePlaceButton);
-        controllers.addSetupInputEventListener("carrier", "orientation", "setup_carrier_orientation", "string", state.updateShipPlacementDetailsWithInputValue, checkInputsAndEnablePlaceButton);
+        controllers.addSetupInputEventListener("carrier", "x", "setup_carrier_x", "number", ui.getInputValue, state.updateShipPlacementDetailsWithInputValue, checkInputsAndEnablePlaceButton);
+        controllers.addSetupInputEventListener("carrier", "y", "setup_carrier_y", "number", ui.getInputValue, state.updateShipPlacementDetailsWithInputValue, checkInputsAndEnablePlaceButton);
+        controllers.addSetupInputEventListener("carrier", "orientation", "setup_carrier_orientation", "string", ui.getInputValue, state.updateShipPlacementDetailsWithInputValue, checkInputsAndEnablePlaceButton);
         controllers.addSetupButtonEventListener("carrier", "setup_carrier_edit", editPlacedShip);
         controllers.addSetupButtonEventListener("carrier", "setup_carrier_place", placeShip);
         
-        controllers.addSetupInputEventListener("battleship", "x", "setup_battleship_x", "number", state.updateShipPlacementDetailsWithInputValue, checkInputsAndEnablePlaceButton);
-        controllers.addSetupInputEventListener("battleship", "y", "setup_battleship_y", "number", state.updateShipPlacementDetailsWithInputValue, checkInputsAndEnablePlaceButton);
-        controllers.addSetupInputEventListener("battleship", "orientation", "setup_battleship_orientation", "string", state.updateShipPlacementDetailsWithInputValue, checkInputsAndEnablePlaceButton);
+        controllers.addSetupInputEventListener("battleship", "x", "setup_battleship_x", "number", ui.getInputValue, state.updateShipPlacementDetailsWithInputValue, checkInputsAndEnablePlaceButton);
+        controllers.addSetupInputEventListener("battleship", "y", "setup_battleship_y", "number", ui.getInputValue, state.updateShipPlacementDetailsWithInputValue, checkInputsAndEnablePlaceButton);
+        controllers.addSetupInputEventListener("battleship", "orientation", "setup_battleship_orientation", "string", ui.getInputValue, state.updateShipPlacementDetailsWithInputValue, checkInputsAndEnablePlaceButton);
         controllers.addSetupButtonEventListener("battleship", "setup_battleship_edit", editPlacedShip);
         controllers.addSetupButtonEventListener("battleship", "setup_battleship_place", placeShip);
         
-        controllers.addSetupInputEventListener("destroyer", "x", "setup_destroyer_x", "number", state.updateShipPlacementDetailsWithInputValue, checkInputsAndEnablePlaceButton);
-        controllers.addSetupInputEventListener("destroyer", "y", "setup_destroyer_y", "number", state.updateShipPlacementDetailsWithInputValue, checkInputsAndEnablePlaceButton);
-        controllers.addSetupInputEventListener("destroyer", "orientation", "setup_destroyer_orientation", "string", state.updateShipPlacementDetailsWithInputValue, checkInputsAndEnablePlaceButton);
+        controllers.addSetupInputEventListener("destroyer", "x", "setup_destroyer_x", "number", ui.getInputValue, state.updateShipPlacementDetailsWithInputValue, checkInputsAndEnablePlaceButton);
+        controllers.addSetupInputEventListener("destroyer", "y", "setup_destroyer_y", "number", ui.getInputValue, state.updateShipPlacementDetailsWithInputValue, checkInputsAndEnablePlaceButton);
+        controllers.addSetupInputEventListener("destroyer", "orientation", "setup_destroyer_orientation", "string", ui.getInputValue, state.updateShipPlacementDetailsWithInputValue, checkInputsAndEnablePlaceButton);
         controllers.addSetupButtonEventListener("destroyer", "setup_destroyer_edit", editPlacedShip);
         controllers.addSetupButtonEventListener("destroyer", "setup_destroyer_place", placeShip);
         
-        controllers.addSetupInputEventListener("cruiser", "x", "setup_cruiser_x", "number", state.updateShipPlacementDetailsWithInputValue, checkInputsAndEnablePlaceButton);
-        controllers.addSetupInputEventListener("cruiser", "y", "setup_cruiser_y", "number", state.updateShipPlacementDetailsWithInputValue, checkInputsAndEnablePlaceButton);
-        controllers.addSetupInputEventListener("cruiser", "orientation", "setup_cruiser_orientation", "string", state.updateShipPlacementDetailsWithInputValue, checkInputsAndEnablePlaceButton);
+        controllers.addSetupInputEventListener("cruiser", "x", "setup_cruiser_x", "number", ui.getInputValue, state.updateShipPlacementDetailsWithInputValue, checkInputsAndEnablePlaceButton);
+        controllers.addSetupInputEventListener("cruiser", "y", "setup_cruiser_y", "number", ui.getInputValue, state.updateShipPlacementDetailsWithInputValue, checkInputsAndEnablePlaceButton);
+        controllers.addSetupInputEventListener("cruiser", "orientation", "setup_cruiser_orientation", "string", ui.getInputValue, state.updateShipPlacementDetailsWithInputValue, checkInputsAndEnablePlaceButton);
         controllers.addSetupButtonEventListener("cruiser", "setup_cruiser_edit", editPlacedShip);
         controllers.addSetupButtonEventListener("cruiser", "setup_cruiser_place", placeShip);
         
-        controllers.addSetupInputEventListener("patrolBoat", "x", "setup_patrolBoat_x", "number", state.updateShipPlacementDetailsWithInputValue, checkInputsAndEnablePlaceButton);
-        controllers.addSetupInputEventListener("patrolBoat", "y", "setup_patrolBoat_y", "number", state.updateShipPlacementDetailsWithInputValue, checkInputsAndEnablePlaceButton);
-        controllers.addSetupInputEventListener("patrolBoat", "orientation", "setup_patrolBoat_orientation", "string", state.updateShipPlacementDetailsWithInputValue, checkInputsAndEnablePlaceButton);
+        controllers.addSetupInputEventListener("patrolBoat", "x", "setup_patrolBoat_x", "number", ui.getInputValue, state.updateShipPlacementDetailsWithInputValue, checkInputsAndEnablePlaceButton);
+        controllers.addSetupInputEventListener("patrolBoat", "y", "setup_patrolBoat_y", "number", ui.getInputValue, state.updateShipPlacementDetailsWithInputValue, checkInputsAndEnablePlaceButton);
+        controllers.addSetupInputEventListener("patrolBoat", "orientation", "setup_patrolBoat_orientation", "string", ui.getInputValue, state.updateShipPlacementDetailsWithInputValue, checkInputsAndEnablePlaceButton);
         controllers.addSetupButtonEventListener("patrolBoat", "setup_patrolBoat_edit", editPlacedShip);
         controllers.addSetupButtonEventListener("patrolBoat", "setup_patrolBoat_place", placeShip);
         
@@ -102,9 +107,9 @@
             const shipData = state.shipPlacement[ship];
     
             if (
-                shipData.x.value !== "" &&
-                shipData.y.value !== "" &&
-                shipData.orientation.value !== ""
+                shipData.x !== null &&
+                shipData.y !== null &&
+                shipData.orientation !== null
             )
             {
                 ui.enablePlaceShipButton(ship);

@@ -33,68 +33,7 @@
     };
 
     // Data for placing the Fleet in the Setup state
-    export let shipPlacement = {
-
-            carrier:    {
-                            name: document.getElementById("setup_carrier_name"),
-                            x: document.getElementById("setup_carrier_x"),
-                            y: document.getElementById("setup_carrier_y"),
-                            orientation: document.getElementById("setup_carrier_orientation"),
-                            editButton: document.getElementById("setup_carrier_edit"),
-                            placeButton: document.getElementById("setup_carrier_place"),
-                            length: 5,
-                            sections: [],
-                            placed: false,
-                        },
-    
-            battleship: {
-                            name: document.getElementById("setup_battleship_name"),
-                            x: document.getElementById("setup_battleship_x"),
-                            y: document.getElementById("setup_battleship_y"),
-                            orientation: document.getElementById("setup_battleship_orientation"),
-                            editButton: document.getElementById("setup_battleship_edit"),
-                            placeButton: document.getElementById("setup_battleship_place"),
-                            length: 4,
-                            sections: [],
-                            placed: false,
-                        },
-    
-            destroyer:  {
-                            name: document.getElementById("setup_destroyer_name"),
-                            x: document.getElementById("setup_destroyer_x"),
-                            y: document.getElementById("setup_destroyer_y"),
-                            orientation: document.getElementById("setup_destroyer_orientation"),
-                            editButton: document.getElementById("setup_destroyer_edit"),
-                            placeButton: document.getElementById("setup_destroyer_place"),
-                            length: 3,
-                            sections: [],
-                            placed: false,
-                        },
-    
-            cruiser:    {
-                            name: document.getElementById("setup_cruiser_name"),
-                            x: document.getElementById("setup_cruiser_x"),
-                            y: document.getElementById("setup_cruiser_y"),
-                            orientation: document.getElementById("setup_cruiser_orientation"),
-                            editButton: document.getElementById("setup_cruiser_edit"),
-                            placeButton: document.getElementById("setup_cruiser_place"),
-                            length: 3,
-                            sections: [],
-                            placed: false,
-                        },
-    
-            patrolBoat: {
-                            name: document.getElementById("setup_patrolBoat_name"),
-                            x: document.getElementById("setup_patrolBoat_x"),
-                            y: document.getElementById("setup_patrolBoat_y"),
-                            orientation: document.getElementById("setup_patrolBoat_orientation"),
-                            editButton: document.getElementById("setup_patrolBoat_edit"),
-                            placeButton: document.getElementById("setup_patrolBoat_place"),
-                            length: 2,
-                            sections: [],
-                            placed: false,
-                        },
-    };
+    export let shipPlacement = {};
 
 
 // APPLICATION-WIDE & GAME-WIDE
@@ -164,18 +103,17 @@
     // Fleet
     // ------------------
     
-        // Create an empty Ship that can be reused
+        // Create an empty 'Ship' object that can be reused
         function createShip(id, name, length) {
 
             const ship = {
-                id,
-                name,
-                length,
+                id: id,
+                name: name,
+                length: length,
                 x: null,
                 y: null,
                 orientation: null,
                 sections: [],
-
             };
 
             for (let i = 0; i < length; i++)
@@ -192,7 +130,7 @@
         }
 
         // Create a fleet of 5 Ships that can reused
-        function createFleet() {
+        function createFleet(){
 
             return {
                 carrier: createShip(1, 'carrier', 5),
@@ -203,10 +141,48 @@
             };
         }
 
-        // Create the 2 Fleets used in the game
+        // Initialise the 2 Fleets used in the game
         export function initialiseFleet(){
             gameState.user.fleet = createFleet();
             gameState.computer.fleet = createFleet();
+        }
+
+    // ShipPlacement
+    // ------------------
+        
+        // Create an empty object to represent each ship within the 'shipPlacement' object
+        function createPlacementDetailsForAShip(name){
+
+            const ship = {
+                name: name,
+                x: null,
+                y: null,
+                orientation: null,
+                editButton: null,
+                placeButton: null,
+                placed: false,
+            };
+
+            return ship;
+        }
+
+        // Create a fleet of 5 empty ship objects
+        function createPlacementDetailsForFleet(){
+
+            return {
+                carrier: createPlacementDetailsForAShip('carrier'),
+                battleship: createPlacementDetailsForAShip('battleship'),
+                destroyer: createPlacementDetailsForAShip('destroyer'),
+                cruiser: createPlacementDetailsForAShip('cruiser'),
+                patrolBoat: createPlacementDetailsForAShip('patrolBoat')
+            }
+        }
+
+        // Initialise the Fleet in the shipPlacement object
+        export function initialisePlacementDetailsForFleet(){
+
+            shipPlacement = createPlacementDetailsForFleet();
+
         }
 
 
@@ -214,14 +190,14 @@
 //////////////////////////////////
 
     // Get the values from the inputs and store them in the 'shipPlacement' object
-    export function updateShipPlacementDetailsWithInputValue(ship, inputName, inputValue, dataType){
+    export function updateShipPlacementDetailsWithInputValue(ship, propertyName, value, dataType){
 
         if(dataType == "number")
         {
-            inputValue = Number(inputValue);
+            value = Number(value);
         }
 
-        shipPlacement[ship][inputName] = inputValue;
+        shipPlacement[ship][propertyName] = value;
 
     }
 

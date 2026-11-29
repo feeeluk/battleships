@@ -24,23 +24,28 @@
 // SETUP
 //////////////////////////////////
 
-    //  Event listener wrapper for inputs
-    export function addSetupInputEventListener(ship, inputName, elementId, dataType, callback1, callback2){
+     //  Event listener for inputs
+    export function addSetupInputEventListener(ship, name, elementId, dataType, callback1, callback2, callback3){
 
-        // store the input location as a variable
-        const inputElement = document.getElementById(elementId);
+        // Add the event listener
+        document.getElementById(elementId).addEventListener("change", (event) => {
+                
+            // Store the input location as a variable
+            const inputValue = callback1(elementId);
+            
+            // Update the shipPlacement object with the input value
+            callback2(ship, name, inputValue, dataType);
 
-        // if inputElement is a valid element in the DOM, when it is changed, fire the callback functions
-        if(inputElement){
-            inputElement.addEventListener("change", (event) => {
-                callback1(ship, inputName, event.target.value, dataType);
-                callback2(ship);
-            });
-        }
+            // Check if all the inputs have been selected
+            callback3(ship);
+            
+        });
+
+        
 
     }
 
-    // Buttons
+    // Event listener for buttons
     export function addSetupButtonEventListener(ship, elementId, callback){
 
         // store the button location as a variable
